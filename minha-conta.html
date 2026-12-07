@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Minha Conta | Unique Beauty</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>Minha Conta | Unique Beauty</title>
+
+  <style>
+    body {
+      background: #F8F4EF;
+      color: #302820;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .conta-section {
+      padding: 65px 20px 90px;
+      min-height: 75vh;
+    }
+
+    .conta-container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .conta-titulo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .conta-titulo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .conta-titulo p {
+      color: #806d5a;
+    }
+
+    .perfil-card {
+      background: #fff;
+      border: 1px solid #E8D8C8;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .perfil-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .perfil-info p {
+      color: #806d5a;
+      margin: 7px 0;
+      font-size: .95rem;
+    }
+
+    .perfil-acoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-conta {
+      display: inline-block;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .btn-principal {
+      background: #302820;
+      color: #fff;
+    }
+
+    .btn-principal:hover {
+      background: #806d5a;
+    }
+
+    .btn-secundario {
+      background: #E8D8C8;
+      color: #302820;
+    }
+
+    .btn-secundario:hover {
+      background: #D6C0A8;
+    }
+
+    .agendamentos-titulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .agendamentos-titulo h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+    }
+
+    .agendamento-card {
+      background: #fff;
+      border: 1px solid #E8D8C8;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 18px;
+    }
+
+    .agendamento-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .agendamento-data {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status-confirmado {
+      background: #e8f2e7;
+      color: #38613b;
+    }
+
+    .status-cancelado {
+      background: #fdecea;
+      color: #a33b32;
+    }
+
+    .status-outro {
+      background: #eee8e1;
+      color: #806d5a;
+    }
+
+    .servicos-lista {
+      border-top: 1px solid #eee5dc;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+
+    .servico-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 8px 0;
+      color: #806d5a;
+      font-size: .92rem;
+    }
+
+    .agendamento-detalhes {
+      color: #806d5a;
+      font-size: .9rem;
+      line-height: 1.8;
+    }
+
+    .agendamento-rodape {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .agendamento-total {
+      font-weight: 700;
+      color: #302820;
+    }
+
+    .mensagem-vazia {
+      background: #fff;
+      border: 1px solid #E8D8C8;
+      border-radius: 10px;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .mensagem-vazia h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .mensagem-vazia p {
+      color: #806d5a;
+      margin-bottom: 22px;
+    }
+
+    .mensagem-sistema {
+      display: none;
+      padding: 14px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .mensagem-sistema.erro {
+      display: block;
+      background: #fdecea;
+      color: #a33b32;
+    }
+
+    .mensagem-sistema.sucesso {
+      display: block;
+      background: #e8f2e7;
+      color: #38613b;
+    }
+
+    .carregando {
+      text-align: center;
+      padding: 40px;
+      color: #806d5a;
+    }
+
+    @media (max-width: 600px) {
+      .conta-titulo h1 {
+        font-size: 2.4rem;
+      }
+
+      .perfil-card {
+        padding: 22px;
+      }
+
+      .perfil-acoes {
+        width: 100%;
+      }
+
+      .perfil-acoes a,
+      .perfil-acoes button {
+        flex: 1;
+        text-align: center;
+      }
+
+      .agendamento-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABEÇALHO PADRÃO DO SITE -->
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Unique Beauty">
+        <span>Unique Beauty</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html">Login</a>
+        <a href="minha-conta.html" aria-current="page">Minha Conta</a>
+        <a href="admin.html">Administrativo</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO DA CONTA -->
+  <main class="conta-section">
+    <div class="conta-container">
+
+      <div class="conta-titulo">
+        <h1>Minha Conta</h1>
+        <p>Bem-vinda ao seu espaço exclusivo na Unique Beauty.</p>
+      </div>
+
+      <div id="mensagemSistema" class="mensagem-sistema"></div>
+
+      <section class="perfil-card">
+        <div class="perfil-info">
+          <h2>Meu perfil</h2>
+
+          <p>
+            <strong>Nome:</strong>
+            <span id="clienteNome">Carregando...</span>
+          </p>
+
+          <p>
+            <strong>E-mail:</strong>
+            <span id="clienteEmail">Carregando...</span>
+          </p>
+
+          <p>
+            <strong>Telefone:</strong>
+            <span id="clienteTelefone">Carregando...</span>
+          </p>
+        </div>
+
+        <div class="perfil-acoes">
+          <a href="agendar.html" class="btn-conta btn-secundario">
+            Novo agendamento
+          </a>
+
+          <button class="btn-conta btn-principal" id="btnSair">
+            Sair da conta
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div class="agendamentos-titulo">
+          <h2>Meus agendamentos</h2>
+        </div>
+
+        <div id="listaAgendamentos">
+          <div class="carregando">
+            Carregando seus agendamentos...
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+ <footer class="rodape">
+  <div class="container">
+    Unique Beauty. Projeto de portfólio.
+  </div>
+</footer>
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/api.js"></script>
+
+  <script>
+    const listaAgendamentos =
+      document.getElementById("listaAgendamentos");
+
+    const mensagemSistema =
+      document.getElementById("mensagemSistema");
+
+    function mostrarMensagem(texto, tipo = "erro") {
+      mensagemSistema.textContent = texto;
+      mensagemSistema.className = "mensagem-sistema " + tipo;
+    }
+
+    function escaparHTML(valor) {
+      return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[caractere]);
+    }
+
+    function formatarData(data) {
+      if (!data) return "";
+
+      const [ano, mes, dia] = data.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function formatarHora(hora) {
+      return hora ? hora.substring(0, 5) : "";
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function obterStatus(status) {
+      const normalizado = (status || "").toLowerCase();
+
+      if (normalizado === "cancelado") {
+        return {
+          texto: "Cancelado",
+          classe: "status-cancelado"
+        };
+      }
+
+      if (normalizado === "confirmado") {
+        return {
+          texto: "Confirmado",
+          classe: "status-confirmado"
+        };
+      }
+
+      return {
+        texto: status || "Não informado",
+        classe: "status-outro"
+      };
+    }
+
+    function montarAgendamento(agendamento) {
+      const status = obterStatus(agendamento.status);
+
+      const itens = (agendamento.agendamento_itens || [])
+        .filter(item => item.ativo !== false);
+
+      const total = itens.reduce((soma, item) => {
+        return soma + Number(item.preco || 0);
+      }, 0);
+
+      const servicosHTML = itens.map(item => {
+        const nome = item.servicos?.nome || "Serviço";
+        const categoria = item.servicos?.categoria || "";
+
+        return `
+          <div class="servico-item">
+            <span>
+              ${escaparHTML(nome)}
+              ${categoria ? `(${escaparHTML(categoria)})` : ""}
+            </span>
+
+            <strong>${formatarMoeda(item.preco)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="agendamento-card">
+
+          <div class="agendamento-topo">
+            <span class="agendamento-data">
+              ${formatarData(agendamento.data)}
+            </span>
+
+            <span class="status ${status.classe}">
+              ${escaparHTML(status.texto)}
+            </span>
+          </div>
+
+          <div class="agendamento-detalhes">
+            <p>
+              <strong>Horário:</strong>
+              ${formatarHora(agendamento.inicio)}
+              às
+              ${formatarHora(agendamento.fim)}
+            </p>
+
+            ${
+              agendamento.obs
+                ? `<p><strong>Observações:</strong> ${escaparHTML(agendamento.obs)}</p>`
+                : ""
+            }
+          </div>
+
+          <div class="servicos-lista">
+            <strong>Serviços agendados</strong>
+
+            ${servicosHTML || "<p>Não há serviços registrados.</p>"}
+          </div>
+
+          <div class="agendamento-rodape">
+            <span class="agendamento-total">
+              Total: ${formatarMoeda(total)}
+            </span>
+          </div>
+
+        </article>
+      `;
+    }
+
+    async function carregarMinhaConta() {
+      listaAgendamentos.innerHTML = `
+        <div class="carregando">
+          Carregando seus agendamentos...
+        </div>
+      `;
+
+      try {
+        const cliente = await obterClienteLogado();
+
+        if (!cliente) {
+          location.replace("login.html?redirect=minha-conta.html");
+          return;
+        }
+
+        document.getElementById("clienteNome").textContent =
+          cliente.nome || "Não informado";
+
+        document.getElementById("clienteEmail").textContent =
+          cliente.email || "Não informado";
+
+        document.getElementById("clienteTelefone").textContent =
+          cliente.telefone || "Não informado";
+
+        // Busca os agendamentos da cliente autenticada.
+        // A política RLS do Supabase limita o acesso à própria conta.
+        const { data: agendamentos, error } = await sb
+          .from("agendamentos")
+          .select(`
+            id,
+            nome,
+            telefone,
+            obs,
+            data,
+            inicio,
+            fim,
+            status,
+            criado_em,
+            agendamento_itens (
+              id,
+              servico_id,
+              profissional_id,
+              inicio,
+              fim,
+              preco,
+              ativo,
+              servicos (
+                nome,
+                categoria
+              )
+            )
+          `)
+          .eq("cliente_id", cliente.id)
+          .order("data", { ascending: false })
+          .order("inicio", { ascending: false });
+
+        if (error) throw error;
+
+        if (!agendamentos || agendamentos.length === 0) {
+          listaAgendamentos.innerHTML = `
+            <div class="mensagem-vazia">
+              <h3>Você ainda não tem agendamentos</h3>
+
+              <p>
+                Que tal escolher um serviço e reservar
+                seu próximo momento de cuidado?
+              </p>
+
+              <a href="agendar.html"
+                 class="btn-conta btn-principal">
+                Agendar agora
+              </a>
+            </div>
+          `;
+
+          return;
+        }
+
+        listaAgendamentos.innerHTML = agendamentos
+          .map(montarAgendamento)
+          .join("");
+
+      } catch (erro) {
+        console.error("Erro ao carregar conta:", erro);
+
+        listaAgendamentos.innerHTML = `
+          <div class="mensagem-vazia">
+            <h3>Não foi possível carregar seus dados</h3>
+
+            <p>
+              Verifique sua conexão e tente novamente.
+            </p>
+
+            <button
+              class="btn-conta btn-principal"
+              onclick="carregarMinhaConta()">
+              Tentar novamente
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("btnSair").addEventListener(
+      "click",
+      async () => {
+        const confirmar = window.confirm(
+          "Deseja realmente sair da sua conta?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+          await logoutCliente();
+          location.replace("login.html");
+
+        } catch (erro) {
+          console.error("Erro ao sair:", erro);
+          mostrarMensagem(
+            "Não foi possível sair da conta."
+          );
+        }
+      }
+    );
+
+    carregarMinhaConta();
+  </script>
+
+</body>
+</html>

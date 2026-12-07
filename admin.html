@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Administração | Unique Beauty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-body">
+
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Logo Unique Beauty">
+        <span>Unique Beauty</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html" aria-current="page">Login</a>
+        <a href="admin.html" aria-current="page">Administrativo</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <div class="admin-container">
+
+      <!-- LOGIN -->
+      <section id="area-login" class="admin-login-card">
+
+        <p class="admin-eyebrow">Área restrita</p>
+
+        <h1>Bem-vinda!</h1>
+
+        <p>
+          Acesse o painel administrativo da Unique Beauty.
+        </p>
+
+        <form id="form-login" class="admin-form">
+
+          <div class="admin-field">
+            <label for="login-email">E-mail</label>
+
+            <input
+              type="email"
+              id="login-email"
+              placeholder="Digite seu e-mail"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="admin-field">
+            <label for="login-senha">Senha</label>
+
+            <input
+              type="password"
+              id="login-senha"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button type="submit" id="btn-login" class="admin-btn">
+            Entrar no painel
+          </button>
+
+          <p id="login-msg" class="admin-message" role="status"></p>
+
+        </form>
+
+      </section>
+
+
+      <!-- PAINEL -->
+      <section id="area-painel" hidden>
+
+        <div class="admin-heading">
+
+          <div>
+            <p class="admin-eyebrow">Área administrativa</p>
+            <h1>Painel administrativo</h1>
+            <p>Gerencie os serviços da Unique Beauty.</p>
+          </div>
+
+          <button type="button" id="btn-sair" class="admin-btn admin-btn-outline" hidden>
+            Sair do painel
+          </button>
+
+        </div>
+
+
+        <!-- INDICADORES -->
+        <section class="admin-stats">
+
+          <article>
+            <span>Total de serviços cadastrados</span>
+            <strong id="total-servicos">0</strong>
+          </article>
+
+          <article>
+            <span>Serviços ativos</span>
+            <strong id="total-ativos">0</strong>
+          </article>
+
+          <article>
+            <span>Serviços inativos</span>
+            <strong id="total-inativos">0</strong>
+          </article>
+
+        </section>
+
+
+        <!-- CADASTRO E EDIÇÃO -->
+        <section id="editor" class="admin-editor" hidden>
+
+          <div class="admin-editor-heading">
+
+            <div>
+              <p class="admin-eyebrow">Catálogo</p>
+              <h2 id="titulo-form">Adicionar serviço</h2>
+            </div>
+
+            <button
+              type="button"
+              id="btn-fechar"
+              class="admin-icon-btn"
+              aria-label="Fechar formulário"
+            >
+              ×
+            </button>
+
+          </div>
+
+
+          <form id="form-servico" class="admin-form">
+
+            <input type="hidden" id="servico-id">
+
+            <div class="admin-fields">
+
+              <div class="admin-field">
+                <label for="servico-nome">Nome do serviço</label>
+
+                <input
+                  type="text"
+                  id="servico-nome"
+                  placeholder="Ex.: Hidratação capilar"
+                  maxlength="120"
+                  required
+                >
+              </div>
+
+
+              <div class="admin-field">
+                <label for="servico-categoria">Categoria</label>
+
+                <select id="servico-categoria" required>
+                  <option value="">Selecione uma categoria</option>
+                  <option value="Cabelo">Cabelo</option>
+                  <option value="Estética Facial">Estética Facial</option>
+                  <option value="Estética Corporal">Estética Corporal</option>
+                  <option value="Spa & Bem-estar">Spa & Bem-estar</option>
+                  <option value="Maquiagem">Maquiagem</option>
+                  <option value="Unhas">Unhas</option>
+                  <option value="Sobrancelhas e Cílios">Sobrancelhas e Cílios</option>
+                  <option value="Noivas e Eventos">Noivas e Eventos</option>
+                  <option value="Pacotes e Experiências">Pacotes e Experiências</option>
+                </select>
+              </div>
+
+
+              <div class="admin-field">
+                <label for="servico-preco">Preço (R$)</label>
+
+                <input
+                  type="number"
+                  id="servico-preco"
+                  min="0"
+                  step="0.01"
+                  placeholder="150.00"
+                  required
+                >
+              </div>
+
+
+              <div class="admin-field">
+                <label for="servico-duracao">Duração em minutos</label>
+
+                <input
+                  type="number"
+                  id="servico-duracao"
+                  min="1"
+                  step="1"
+                  placeholder="60"
+                  required
+                >
+              </div>
+
+
+              <div class="admin-field admin-field-wide">
+                <label for="servico-descricao">Descrição do serviço</label>
+
+                <textarea
+                  id="servico-descricao"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Descreva o procedimento, seus benefícios e informações importantes..."
+                ></textarea>
+              </div>
+
+
+              <div class="admin-field">
+                <label for="servico-ativo">Disponibilidade</label>
+
+                <select id="servico-ativo">
+                  <option value="true">Ativo</option>
+                  <option value="false">Inativo</option>
+                </select>
+              </div>
+
+            </div>
+
+
+            <div class="admin-form-actions">
+
+              <button type="submit" id="btn-salvar" class="admin-btn">
+                Salvar serviço
+              </button>
+
+              <button type="button" id="btn-cancelar" class="admin-btn admin-btn-outline">
+                Cancelar
+              </button>
+
+            </div>
+
+            <p id="form-msg" class="admin-message" role="status"></p>
+
+          </form>
+
+        </section>
+
+
+        <!-- LISTAGEM DE SERVIÇOS -->
+        <section class="admin-list-section">
+
+          <div class="admin-list-heading">
+
+            <div>
+              <p class="admin-eyebrow">Gerenciamento</p>
+              <h2>Serviços cadastrados</h2>
+              <p>Consulte, edite e altere a disponibilidade dos serviços.</p>
+            </div>
+
+            <button type="button" id="btn-novo" class="admin-btn">
+              + Novo serviço
+            </button>
+
+          </div>
+
+
+          <div class="admin-search">
+            <input
+              type="search"
+              id="filtro-servicos"
+              placeholder="Pesquisar por nome ou categoria..."
+            >
+          </div>
+
+
+          <p id="lista-msg" class="admin-message" role="status"></p>
+
+
+          <div class="admin-table-wrap">
+
+            <table class="admin-table">
+
+              <thead>
+                <tr>
+                  <th>Serviço</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Duração</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="corpo-servicos">
+                <tr>
+                  <td colspan="6">Carregando serviços...</td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <footer class="rodape">
+    <div class="container">
+      Unique Beauty. Painel administrativo.
+    </div>
+  </footer>
+
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

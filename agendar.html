@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Agendamento | Unique Beauty</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --ub-fundo: #F8F4EF;
+      --ub-branco: #FFFFFF;
+      --ub-nude: #E8D8C8;
+      --ub-champagne: #D6C0A8;
+      --ub-dourado: #C5A572;
+      --ub-marrom: #302820;
+      --ub-texto: #806d5a;
+      --ub-borda: #E8D8C8;
+    }
+
+    body {
+      background: var(--ub-fundo);
+      color: var(--ub-marrom);
+    }
+
+    .agenda-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 35px 20px 70px;
+    }
+
+    .agenda-intro {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 35px;
+    }
+
+    .agenda-intro p {
+      color: var(--ub-texto);
+      line-height: 1.7;
+    }
+
+    .etapa {
+      margin-bottom: 30px;
+    }
+
+    .etapa-titulo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--ub-marrom);
+    }
+
+    .etapa-descricao {
+      color: var(--ub-texto);
+      font-size: .92rem;
+      margin-bottom: 20px;
+    }
+
+    /* BUSCA */
+
+    .busca-servicos {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .busca-servicos input {
+      width: 100%;
+      padding: 15px 18px 15px 45px;
+      border: 1px solid var(--ub-borda);
+      border-radius: 10px;
+      background: var(--ub-branco);
+      color: var(--ub-marrom);
+      font: inherit;
+      outline: none;
+    }
+
+    .busca-servicos input:focus {
+      border-color: var(--ub-dourado);
+      box-shadow: 0 0 0 3px rgba(197, 165, 114, .12);
+    }
+
+    .busca-icone {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ub-texto);
+      pointer-events: none;
+    }
+
+    /* CATEGORIAS */
+
+    .abas-cat {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 3px 2px 14px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .aba-cat {
+      flex: 0 0 auto;
+      border: 1px solid var(--ub-champagne);
+      background: var(--ub-branco);
+      color: var(--ub-marrom);
+      padding: 10px 17px;
+      border-radius: 30px;
+      font: inherit;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .aba-cat:hover,
+    .aba-cat.ativa {
+      background: var(--ub-marrom);
+      color: white;
+      border-color: var(--ub-marrom);
+    }
+
+    /* CARTÕES DE SERVIÇOS */
+
+    .grade-servicos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .cartao-servico {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 19px;
+      border: 1px solid var(--ub-borda);
+      border-radius: 13px;
+      background: var(--ub-branco);
+      cursor: pointer;
+      transition: .2s;
+      min-width: 0;
+    }
+
+    .cartao-servico:hover {
+      border-color: var(--ub-dourado);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(48, 40, 32, .06);
+    }
+
+    .cartao-servico.selecionado {
+      border: 1.5px solid var(--ub-dourado);
+      background: #FCF8F2;
+    }
+
+    .cartao-servico input {
+      accent-color: var(--ub-marrom);
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .servico-conteudo {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .servico-nome {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ub-marrom);
+    }
+
+    .servico-descricao {
+      display: block;
+      color: var(--ub-texto);
+      font-size: .84rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .servico-detalhes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .servico-duracao {
+      font-size: .82rem;
+      color: var(--ub-texto);
+    }
+
+    .servico-preco {
+      font-weight: 700;
+      color: #947448;
+      white-space: nowrap;
+    }
+
+    .sem-resultados {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--ub-texto);
+      background: white;
+      border-radius: 12px;
+    }
+
+    /* RESUMO */
+
+    .resumo-box {
+      background: var(--ub-branco);
+      border: 1px solid var(--ub-borda);
+      border-radius: 14px;
+      padding: 23px;
+      margin-top: 28px;
+    }
+
+    .resumo-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .resumo-topo h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem;
+    }
+
+    .contador {
+      background: var(--ub-nude);
+      color: var(--ub-marrom);
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .lista-escolhidos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-escolhido {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #F0E8DF;
+    }
+
+    .item-escolhido span {
+      font-size: .9rem;
+    }
+
+    .remover-servico {
+      border: none;
+      background: transparent;
+      color: #98765B;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 5px;
+    }
+
+    .remover-servico:hover {
+      color: #9B3838;
+    }
+
+    .resumo-vazio {
+      color: var(--ub-texto);
+      font-size: .9rem;
+    }
+
+    .resumo-totais {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid var(--ub-borda);
+      padding-top: 17px;
+      margin-top: 14px;
+    }
+
+    .total-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .total-item small {
+      color: var(--ub-texto);
+    }
+
+    .total-item strong {
+      font-size: 1.15rem;
+      color: var(--ub-marrom);
+    }
+
+    /* FORMULÁRIO */
+
+    .dados-agenda {
+      background: var(--ub-branco);
+      border: 1px solid var(--ub-borda);
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 35px;
+    }
+
+    .campos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .campo.largo {
+      grid-column: 1 / -1;
+    }
+
+    .campo label {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ub-marrom);
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--ub-borda);
+      border-radius: 9px;
+      background: #FFFEFC;
+      color: var(--ub-marrom);
+      font: inherit;
+      outline: none;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: var(--ub-dourado);
+      box-shadow: 0 0 0 3px rgba(197, 165, 114, .12);
+    }
+
+    .campo textarea {
+      resize: vertical;
+    }
+
+    .dica-horario {
+      color: var(--ub-texto);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .erro {
+      padding: 13px;
+      border-radius: 9px;
+      background: #FFF0ED;
+      color: #9B3838;
+      font-size: .9rem;
+      margin-top: 20px;
+    }
+
+    .botao-confirmar {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--ub-marrom);
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .botao-confirmar:hover {
+      background: #514337;
+    }
+
+    .botao-confirmar:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    /* CONFIRMAÇÃO */
+
+    .confirmacao {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 35px;
+      background: white;
+      border: 1px solid var(--ub-borda);
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .confirmacao h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .confirmacao p {
+      color: var(--ub-texto);
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .confirmacao a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 25px;
+      border-radius: 8px;
+      background: var(--ub-marrom);
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .grade-servicos {
+        grid-template-columns: 1fr;
+      }
+
+      .campos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .campo.largo {
+        grid-column: auto;
+      }
+
+      .agenda-container {
+        padding: 25px 15px 50px;
+      }
+
+      .resumo-totais {
+        flex-direction: column;
+      }
+
+      .dados-agenda {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Unique Beauty">
+        <span>Unique Beauty</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendar.html" aria-current="page">Agendar</a>
+        <a href="login.html">Minha conta</a>
+        <a href="admin.html">Administrativo</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="pagina-titulo">
+      <div class="container">
+        <h1>Agende seu momento</h1>
+        <p>Escolha seus procedimentos e reserve seu horário na Unique Beauty.</p>
+      </div>
+    </section>
+
+    <div class="agenda-container">
+
+      <div class="agenda-intro">
+        <p>
+          Selecione os cuidados que deseja realizar.
+          Você pode combinar diferentes procedimentos em um único agendamento.
+        </p>
+      </div>
+
+      <form id="form-agenda" novalidate>
+
+        <section class="etapa">
+
+          <h2 class="etapa-titulo">01. Escolha seus procedimentos</h2>
+
+          <p class="etapa-descricao">
+            Pesquise pelo nome ou navegue pelas categorias.
+            Selecione até seis procedimentos.
+          </p>
+
+          <div class="busca-servicos">
+            <span class="busca-icone">⌕</span>
+            <input
+              type="search"
+              id="busca-servicos"
+              placeholder="O que você deseja fazer? Ex.: hidratação, manicure..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="abas-cat" id="abas-cat"></div>
+
+          <div class="grade-servicos" id="lista-servicos">
+            <p class="sem-resultados">Carregando procedimentos...</p>
+          </div>
+
+          <div class="resumo-box">
+
+            <div class="resumo-topo">
+              <h3>Seu resumo</h3>
+              <span class="contador" id="contador-servicos">0 de 6</span>
+            </div>
+
+            <div class="lista-escolhidos" id="escolhidos">
+              <p class="resumo-vazio">Você ainda não selecionou nenhum procedimento.</p>
+            </div>
+
+            <div class="resumo-totais">
+              <div class="total-item">
+                <small>Duração estimada</small>
+                <strong id="total-duracao">0 min</strong>
+              </div>
+
+              <div class="total-item">
+                <small>Valor estimado</small>
+                <strong id="total-preco">R$ 0,00</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <section class="etapa dados-agenda">
+
+          <h2 class="etapa-titulo">02. Escolha a data e o horário</h2>
+
+          <p class="etapa-descricao">
+            Os horários são apresentados conforme a disponibilidade dos procedimentos escolhidos.
+          </p>
+
+          <div class="campos-grid">
+
+            <div class="campo">
+              <label for="data">Data do atendimento</label>
+              <input type="date" id="data" name="data" required>
+            </div>
+
+            <div class="campo">
+              <label for="horario">Horário de início</label>
+              <select id="horario" name="horario" required disabled>
+                <option value="">Escolha procedimentos e data</option>
+              </select>
+              <small class="dica-horario" id="dica-horario">
+                Selecione os procedimentos e uma data para consultar os horários.
+              </small>
+            </div>
+
+          </div>
+
+        </section>
+
+        <section class="etapa dados-agenda">
+
+          <h2 class="etapa-titulo">03. Seus dados</h2>
+
+          <p class="etapa-descricao">
+            Informe seus dados para concluir a reserva.
+          </p>
+
+          <div class="campos-grid">
+
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                autocomplete="name"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <div class="campo">
+              <label for="telefone">WhatsApp com DDD</label>
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                autocomplete="tel"
+                placeholder="(11) 90000-0000"
+                maxlength="20"
+                required
+              >
+            </div>
+
+            <div class="campo largo">
+              <label for="obs">Observações (opcional)</label>
+              <textarea
+                id="obs"
+                name="obs"
+                rows="4"
+                maxlength="500"
+                placeholder="Conte se existe alguma preferência ou informação importante para o atendimento."
+              ></textarea>
+            </div>
+
+          </div>
+
+          <p class="erro" id="erro" role="alert" hidden></p>
+
+          <div style="margin-top: 22px;">
+            <button
+              class="botao-confirmar"
+              type="submit"
+              id="btn-enviar"
+            >
+              Confirmar agendamento
+            </button>
+          </div>
+
+        </section>
+
+      </form>
+
+      <section class="confirmacao" id="confirmacao" hidden>
+        <h2>Seu momento está reservado!</h2>
+        <p id="resumo-final"></p>
+        <a href="index.html">Voltar ao início</a>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      Unique Beauty. Projeto de portfólio.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+  (() => {
+
+    const form = document.getElementById("form-agenda");
+    const boxServicos = document.getElementById("lista-servicos");
+    const abasCat = document.getElementById("abas-cat");
+    const busca = document.getElementById("busca-servicos");
+
+    const inputData = document.getElementById("data");
+    const selHorario = document.getElementById("horario");
+
+    const boxEscolhidos = document.getElementById("escolhidos");
+    const erro = document.getElementById("erro");
+    const btn = document.getElementById("btn-enviar");
+
+    const contador = document.getElementById("contador-servicos");
+    const totalDuracao = document.getElementById("total-duracao");
+    const totalPreco = document.getElementById("total-preco");
+    const dicaHorario = document.getElementById("dica-horario");
+
+    const servicosPorId = new Map();
+    const porCategoria = new Map();
+
+    const LIMITE_SERVICOS = 6;
+    const CHAVE_PENDENTE = "ub_agenda_pendente";
+
+    let selecionados = [];
+    let catAtiva = "Todos";
+    let tokenBusca = 0;
+    let agendamentoPendente = null;
+
+    const brl = valor =>
+      Number(valor).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    function fmtDur(minutos) {
+      const horas = Math.floor(minutos / 60);
+      const restantes = minutos % 60;
+
+      if (horas && restantes) return `${horas}h ${restantes}min`;
+      if (horas) return `${horas}h`;
+      return `${restantes} min`;
+    }
+
+    function mostrarErro(mensagem) {
+      erro.textContent = mensagem;
+      erro.hidden = false;
+      erro.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // SALVAR E RECUPERAR AGENDAMENTO PENDENTE
+
+    function salvarAgendamentoPendente(dados) {
+      sessionStorage.setItem(CHAVE_PENDENTE, JSON.stringify(dados));
+    }
+
+    function recuperarAgendamentoPendente() {
+      try {
+        const dados = sessionStorage.getItem(CHAVE_PENDENTE);
+        return dados ? JSON.parse(dados) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    // DATA MÍNIMA: HOJE
+
+    const hoje = new Date();
+    hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+    inputData.min = hoje.toISOString().split("T")[0];
+
+    // CATEGORIAS
+
+    function desenharAbas() {
+      abasCat.replaceChildren();
+
+      const categorias = ["Todos", ...porCategoria.keys()];
+
+      categorias.forEach(categoria => {
+        const quantidade = categoria === "Todos"
+          ? selecionados.length
+          : (porCategoria.get(categoria) || [])
+              .filter(s => selecionados.includes(s.id)).length;
+
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "aba-cat";
+
+        if (categoria === catAtiva) {
+          botao.classList.add("ativa");
+        }
+
+        botao.textContent = quantidade
+          ? `${categoria} (${quantidade})`
+          : categoria;
+
+        botao.setAttribute(
+          "aria-pressed",
+          String(categoria === catAtiva)
+        );
+
+        botao.addEventListener("click", () => {
+          catAtiva = categoria;
+          desenharAbas();
+          desenharLista();
+        });
+
+        abasCat.appendChild(botao);
+      });
+    }
+
+    // LISTAGEM E BUSCA
+
+    function desenharLista() {
+      boxServicos.replaceChildren();
+
+      const termo = busca.value.trim().toLocaleLowerCase("pt-BR");
+
+      const categorias = catAtiva === "Todos"
+        ? [...porCategoria.keys()]
+        : [catAtiva];
+
+      const encontrados = [];
+
+      categorias.forEach(categoria => {
+        const itens = porCategoria.get(categoria) || [];
+
+        itens.forEach(servico => {
+          const texto = [
+            servico.nome,
+            servico.categoria,
+            servico.descricao || ""
+          ].join(" ").toLocaleLowerCase("pt-BR");
+
+          if (!termo || texto.includes(termo)) {
+            encontrados.push(servico);
+          }
+        });
+      });
+
+      if (!encontrados.length) {
+        const mensagem = document.createElement("p");
+        mensagem.className = "sem-resultados";
+        mensagem.textContent =
+          "Nenhum procedimento encontrado. Tente outra busca.";
+
+        boxServicos.appendChild(mensagem);
+        return;
+      }
+
+      encontrados.forEach(servico => {
+        const label = document.createElement("label");
+        label.className = "cartao-servico";
+
+        if (selecionados.includes(servico.id)) {
+          label.classList.add("selecionado");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = servico.id;
+        checkbox.checked = selecionados.includes(servico.id);
+        checkbox.setAttribute(
+          "aria-label",
+          `Selecionar ${servico.nome}`
+        );
+
+        const conteudo = document.createElement("span");
+        conteudo.className = "servico-conteudo";
+
+        const nome = document.createElement("span");
+        nome.className = "servico-nome";
+        nome.textContent = servico.nome;
+
+        const descricao = document.createElement("span");
+        descricao.className = "servico-descricao";
+        descricao.textContent = servico.descricao ||
+          "Atendimento personalizado Unique Beauty.";
+
+        const detalhes = document.createElement("span");
+        detalhes.className = "servico-detalhes";
+
+        const duracao = document.createElement("small");
+        duracao.className = "servico-duracao";
+        duracao.textContent = `◷ ${fmtDur(servico.duracao_min)}`;
+
+        const preco = document.createElement("span");
+        preco.className = "servico-preco";
+        preco.textContent = brl(servico.preco);
+
+        detalhes.append(duracao, preco);
+        conteudo.append(nome, descricao, detalhes);
+        label.append(checkbox, conteudo);
+
+        boxServicos.appendChild(label);
+      });
+    }
+
+    // RESUMO DA SELEÇÃO
+
+    function desenharEscolhidos() {
+      boxEscolhidos.replaceChildren();
+
+      contador.textContent =
+        `${selecionados.length} de ${LIMITE_SERVICOS}`;
+
+      if (!selecionados.length) {
+        const vazio = document.createElement("p");
+        vazio.className = "resumo-vazio";
+        vazio.textContent =
+          "Você ainda não selecionou nenhum procedimento.";
+
+        boxEscolhidos.appendChild(vazio);
+
+        totalDuracao.textContent = "0 min";
+        totalPreco.textContent = brl(0);
+        return;
+      }
+
+      let duracaoTotal = 0;
+      let precoTotal = 0;
+
+      selecionados.forEach((id, indice) => {
+        const servico = servicosPorId.get(id);
+        if (!servico) return;
+
+        duracaoTotal += Number(servico.duracao_min);
+        precoTotal += Number(servico.preco);
+
+        const linha = document.createElement("div");
+        linha.className = "item-escolhido";
+
+        const nome = document.createElement("span");
+        nome.textContent = `${indice + 1}. ${servico.nome}`;
+
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "remover-servico";
+        remover.textContent = "Remover";
+        remover.setAttribute(
+          "aria-label",
+          `Remover ${servico.nome}`
+        );
+
+        remover.addEventListener("click", () => {
+          alternarServico(id);
+        });
+
+        linha.append(nome, remover);
+        boxEscolhidos.appendChild(linha);
+      });
+
+      totalDuracao.textContent = fmtDur(duracaoTotal);
+      totalPreco.textContent = brl(precoTotal);
+    }
+
+    // SELEÇÃO DE SERVIÇOS
+
+    function alternarServico(id) {
+      erro.hidden = true;
+
+      if (selecionados.includes(id)) {
+        selecionados = selecionados.filter(item => item !== id);
+      } else {
+        if (selecionados.length >= LIMITE_SERVICOS) {
+          mostrarErro(
+            "Você pode selecionar até seis procedimentos por agendamento."
+          );
+          desenharLista();
+          return;
+        }
+
+        selecionados.push(id);
+      }
+
+      desenharAbas();
+      desenharLista();
+      desenharEscolhidos();
+      carregarHorarios();
+    }
+
+    boxServicos.addEventListener("change", evento => {
+      if (evento.target.matches('input[type="checkbox"]')) {
+        alternarServico(Number(evento.target.value));
+      }
+    });
+
+    busca.addEventListener("input", desenharLista);
+
+    // HORÁRIOS
+
+    function trocarOpcoes(textoInicial, horarios, habilitar) {
+      selHorario.replaceChildren();
+
+      const inicial = document.createElement("option");
+      inicial.value = "";
+      inicial.textContent = textoInicial;
+
+      selHorario.appendChild(inicial);
+
+      (horarios || []).forEach(horario => {
+        const opcao = document.createElement("option");
+        opcao.value = horario;
+        opcao.textContent = horario;
+        selHorario.appendChild(opcao);
+      });
+
+      selHorario.disabled = !habilitar;
+    }
+
+    async function carregarHorarios(horarioAnterior = "") {
+      const meuToken = ++tokenBusca;
+      erro.hidden = true;
+
+      if (!inputData.value || !selecionados.length) {
+        trocarOpcoes("Escolha procedimentos e data", [], false);
+
+        dicaHorario.textContent =
+          "Selecione os procedimentos e uma data para consultar os horários.";
+
+        return;
+      }
+
+      trocarOpcoes("Buscando horários...", [], false);
+      dicaHorario.textContent = "Consultando disponibilidade...";
+
+      try {
+        const livres = await listarHorariosLivres(
+          inputData.value,
+          selecionados
+        );
+
+        // DIAGNÓSTICO: INFORMAÇÕES ENVIADAS E RECEBIDAS
+        console.log("Data enviada:", inputData.value);
+        console.log("Serviços selecionados:", selecionados);
+        console.log("Horários recebidos:", livres);
+
+        if (meuToken !== tokenBusca) return;
+
+        if (!livres.length) {
+          trocarOpcoes(
+            "Sem horários disponíveis neste dia",
+            [],
+            false
+          );
+
+          dicaHorario.textContent =
+            "Tente escolher outra data ou alterar os procedimentos.";
+
+          return;
+        }
+
+        trocarOpcoes("Escolha um horário", livres, true);
+
+        if (horarioAnterior && livres.includes(horarioAnterior)) {
+          selHorario.value = horarioAnterior;
+        }
+
+        dicaHorario.textContent =
+          `${livres.length} horários disponíveis para sua seleção.`;
+
+      } catch (erroBusca) {
+        console.error("Erro ao consultar horários:", erroBusca);
+
+        if (meuToken === tokenBusca) {
+          trocarOpcoes("Erro ao buscar horários", [], false);
+
+          dicaHorario.textContent =
+            "Não foi possível consultar a disponibilidade.";
+        }
+      }
+    }
+
+    inputData.addEventListener("change", () => carregarHorarios());
+
+    // CARREGAR SERVIÇOS E RECUPERAR DADOS
+
+    async function iniciarServicos() {
+      try {
+        const lista = await listarServicos();
+
+        lista.forEach(servico => {
+          servicosPorId.set(servico.id, servico);
+
+          if (!porCategoria.has(servico.categoria)) {
+            porCategoria.set(servico.categoria, []);
+          }
+
+          porCategoria.get(servico.categoria).push(servico);
+        });
+
+        agendamentoPendente = recuperarAgendamentoPendente();
+
+        if (agendamentoPendente) {
+          selecionados = (agendamentoPendente.servicoIds || [])
+            .map(Number)
+            .filter(id => servicosPorId.has(id))
+            .slice(0, LIMITE_SERVICOS);
+
+          inputData.value = agendamentoPendente.data || "";
+
+          document.getElementById("obs").value =
+            agendamentoPendente.obs || "";
+
+          document.getElementById("nome").value =
+            agendamentoPendente.nome || "";
+
+          document.getElementById("telefone").value =
+            agendamentoPendente.telefone || "";
+
+        } else {
+          const pre = new URLSearchParams(location.search)
+            .get("servico");
+
+          const alvo = pre && lista.find(servico =>
+            servico.nome.toLocaleLowerCase("pt-BR") ===
+            pre.toLocaleLowerCase("pt-BR")
+          );
+
+          if (alvo) {
+            selecionados = [alvo.id];
+          }
+        }
+
+        // Preenche os dados do perfil quando houver cliente autenticada.
+        try {
+          const cliente = await obterClienteLogado();
+
+          if (cliente) {
+            document.getElementById("nome").value =
+              cliente.nome || document.getElementById("nome").value;
+
+            document.getElementById("telefone").value =
+              cliente.telefone || document.getElementById("telefone").value;
+
+            // Limpa os dados pendentes somente após confirmar o login.
+            if (agendamentoPendente) {
+              sessionStorage.removeItem(CHAVE_PENDENTE);
+              agendamentoPendente = null;
+            }
+          }
+
+        } catch (erroCliente) {
+          console.warn(
+            "Não foi possível consultar o cliente:",
+            erroCliente
+          );
+        }
+
+        catAtiva = "Todos";
+
+        desenharAbas();
+        desenharLista();
+        desenharEscolhidos();
+
+        if (inputData.value && selecionados.length) {
+          await carregarHorarios(
+            agendamentoPendente?.horario || ""
+          );
+        }
+
+      } catch (erroCarregamento) {
+        console.error(
+          "Erro ao carregar procedimentos:",
+          erroCarregamento
+        );
+
+        boxServicos.textContent =
+          "Não foi possível carregar os procedimentos. Atualize a página.";
+      }
+    }
+
+    // ENVIO DO AGENDAMENTO
+
+    form.addEventListener("submit", async evento => {
+      evento.preventDefault();
+
+      const dados = Object.fromEntries(new FormData(form));
+
+      if (!selecionados.length) {
+        mostrarErro("Selecione pelo menos um procedimento.");
+        return;
+      }
+
+      if (!dados.data || !dados.horario) {
+        mostrarErro("Escolha uma data e um horário disponível.");
+        return;
+      }
+
+      if (!dados.nome.trim()) {
+        mostrarErro("Informe seu nome completo.");
+        return;
+      }
+
+      if (dados.telefone.replace(/\D/g, "").length < 10) {
+        mostrarErro("Informe um WhatsApp válido com DDD.");
+        return;
+      }
+
+      erro.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "Confirmando agendamento...";
+
+      const dadosAgendamento = {
+        servicoIds: [...selecionados],
+        data: dados.data,
+        horario: dados.horario,
+        nome: dados.nome.trim(),
+        telefone: dados.telefone.trim(),
+        obs: dados.obs.trim()
+      };
+
+      try {
+        await criarAgendamento(dadosAgendamento);
+
+        const [ano, mes, dia] = dados.data.split("-");
+
+        const nomes = selecionados
+          .map(id => servicosPorId.get(id)?.nome)
+          .filter(Boolean)
+          .join(", ");
+
+        document.getElementById("resumo-final").textContent =
+          `${nomes}. Data: ${dia}/${mes}/${ano}. Horário: ${dados.horario}. Até lá, ${dados.nome.trim().split(" ")[0]}!`;
+
+        sessionStorage.removeItem(CHAVE_PENDENTE);
+
+        form.hidden = true;
+        document.getElementById("confirmacao").hidden = false;
+
+        document.getElementById("confirmacao")
+          .scrollIntoView({ behavior: "smooth" });
+
+      } catch (erroAgendamento) {
+        console.error(
+          "Erro ao criar agendamento:",
+          erroAgendamento
+        );
+
+        if (erroAgendamento.codigo === "HORARIO_OCUPADO") {
+          mostrarErro(
+            "Esse horário acabou de ser ocupado. Escolha outro."
+          );
+
+          carregarHorarios();
+
+        } else if (erroAgendamento.codigo === "DADOS_INVALIDOS") {
+          mostrarErro(
+            "Confira os dados informados e tente novamente."
+          );
+
+        } else if (erroAgendamento.codigo === "LOGIN_OBRIGATORIO") {
+          salvarAgendamentoPendente(dadosAgendamento);
+
+          location.href = "login.html?redirect=agendar.html";
+
+        } else {
+          mostrarErro(
+            "Não foi possível realizar o agendamento. Confira sua conexão e tente novamente."
+          );
+        }
+
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar agendamento";
+      }
+    });
+
+    iniciarServicos();
+
+  })();
+  </script>
+
+</body>
+</html>
