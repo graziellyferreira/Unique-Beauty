@@ -1,6 +1,8 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,27 +14,30 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/admin.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./admin.css">
 </head>
 
 <body class="admin-body">
 
   <header class="topo">
     <div class="container">
-      <a class="logo" href="index.html">
-        <img src="img/logo-ub.png" alt="Logo Unique Beauty">
+
+      <a class="logo" href="./index.html">
+        <img src="./logo-ub.png" alt="Logo Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="agendar.html">Agendar</a>
-        <a href="login.html" aria-current="page">Login</a>
-        <a href="admin.html" aria-current="page">Administrativo</a>
-        <a href="sobre.html">Sobre</a>
+        <a href="./index.html">Início</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./agendar.html">Agendar</a>
+        <a href="./login.html">Login</a>
+        <a href="./admin.html" aria-current="page">Administrativo</a>
+        <a href="./sobre.html">Sobre</a>
       </nav>
+
     </div>
   </header>
 
@@ -87,7 +92,6 @@
 
       </section>
 
-
       <!-- PAINEL -->
       <section id="area-painel" hidden>
 
@@ -99,12 +103,16 @@
             <p>Gerencie os serviços da Unique Beauty.</p>
           </div>
 
-          <button type="button" id="btn-sair" class="admin-btn admin-btn-outline" hidden>
+          <button
+            type="button"
+            id="btn-sair"
+            class="admin-btn admin-btn-outline"
+            hidden
+          >
             Sair do painel
           </button>
 
         </div>
-
 
         <!-- INDICADORES -->
         <section class="admin-stats">
@@ -125,7 +133,6 @@
           </article>
 
         </section>
-
 
         <!-- CADASTRO E EDIÇÃO -->
         <section id="editor" class="admin-editor" hidden>
@@ -148,7 +155,6 @@
 
           </div>
 
-
           <form id="form-servico" class="admin-form">
 
             <input type="hidden" id="servico-id">
@@ -167,7 +173,6 @@
                 >
               </div>
 
-
               <div class="admin-field">
                 <label for="servico-categoria">Categoria</label>
 
@@ -185,7 +190,6 @@
                 </select>
               </div>
 
-
               <div class="admin-field">
                 <label for="servico-preco">Preço (R$)</label>
 
@@ -198,7 +202,6 @@
                   required
                 >
               </div>
-
 
               <div class="admin-field">
                 <label for="servico-duracao">Duração em minutos</label>
@@ -213,7 +216,6 @@
                 >
               </div>
 
-
               <div class="admin-field admin-field-wide">
                 <label for="servico-descricao">Descrição do serviço</label>
 
@@ -224,7 +226,6 @@
                   placeholder="Descreva o procedimento, seus benefícios e informações importantes..."
                 ></textarea>
               </div>
-
 
               <div class="admin-field">
                 <label for="servico-ativo">Disponibilidade</label>
@@ -237,14 +238,17 @@
 
             </div>
 
-
             <div class="admin-form-actions">
 
               <button type="submit" id="btn-salvar" class="admin-btn">
                 Salvar serviço
               </button>
 
-              <button type="button" id="btn-cancelar" class="admin-btn admin-btn-outline">
+              <button
+                type="button"
+                id="btn-cancelar"
+                class="admin-btn admin-btn-outline"
+              >
                 Cancelar
               </button>
 
@@ -255,7 +259,6 @@
           </form>
 
         </section>
-
 
         <!-- LISTAGEM DE SERVIÇOS -->
         <section class="admin-list-section">
@@ -274,7 +277,6 @@
 
           </div>
 
-
           <div class="admin-search">
             <input
               type="search"
@@ -283,9 +285,7 @@
             >
           </div>
 
-
           <p id="lista-msg" class="admin-message" role="status"></p>
-
 
           <div class="admin-table-wrap">
 
@@ -320,18 +320,17 @@
 
   </main>
 
-
   <footer class="rodape">
     <div class="container">
       Unique Beauty. Painel administrativo.
     </div>
   </footer>
 
-
-  <!-- Supabase -->
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 
-  <script src="js/admin.js"></script>
+  <!-- JAVASCRIPT ADMINISTRATIVO -->
+  <script src="./admin.js"></script>
 
 </body>
 </html>

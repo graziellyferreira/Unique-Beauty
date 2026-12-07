@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="./style.css">
 
   <style>
     :root {
@@ -468,18 +468,18 @@
 
   <header class="topo">
     <div class="container">
-      <a class="logo" href="index.html">
-        <img src="img/logo-ub.png" alt="Unique Beauty">
+      <a class="logo" href="./index.html">
+        <img src="./logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="agendar.html" aria-current="page">Agendar</a>
-        <a href="login.html">Minha conta</a>
-        <a href="admin.html">Administrativo</a>
-        <a href="sobre.html">Sobre</a>
+        <a href="./index.html">Início</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./agendar.html" aria-current="page">Agendar</a>
+        <a href="./login.html">Minha conta</a>
+        <a href="./admin.html">Administrativo</a>
+        <a href="./sobre.html">Sobre</a>
       </nav>
     </div>
   </header>
@@ -652,7 +652,7 @@
       <section class="confirmacao" id="confirmacao" hidden>
         <h2>Seu momento está reservado!</h2>
         <p id="resumo-final"></p>
-        <a href="index.html">Voltar ao início</a>
+        <a href="./index.html">Voltar ao início</a>
       </section>
 
     </div>
@@ -665,9 +665,12 @@
     </div>
   </footer>
 
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+
+  <!-- ARQUIVOS JAVASCRIPT NA RAIZ -->
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
 
   <script>
   (() => {
@@ -1003,7 +1006,6 @@
           selecionados
         );
 
-        // DIAGNÓSTICO: INFORMAÇÕES ENVIADAS E RECEBIDAS
         console.log("Data enviada:", inputData.value);
         console.log("Serviços selecionados:", selecionados);
         console.log("Horários recebidos:", livres);
@@ -1225,7 +1227,7 @@
         } else if (erroAgendamento.codigo === "LOGIN_OBRIGATORIO") {
           salvarAgendamentoPendente(dadosAgendamento);
 
-          location.href = "login.html?redirect=agendar.html";
+          location.href = "./login.html?redirect=agendar.html";
 
         } else {
           mostrarErro(

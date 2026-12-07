@@ -5,15 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Minha Conta | Unique Beauty</title>
-
+  <title>Minha Conta | Unique Beauty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
-
-  <title>Minha Conta | Unique Beauty</title>
+  <link rel="stylesheet" href="./style.css">
 
   <style>
     body {
@@ -280,19 +277,19 @@
   <!-- CABEÇALHO PADRÃO DO SITE -->
   <header class="topo">
     <div class="container">
-      <a class="logo" href="index.html">
-        <img src="img/logo-ub.png" alt="Unique Beauty">
+      <a class="logo" href="./index.html">
+        <img src="./logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="index.html">Início</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="agendar.html">Agendar</a>
-        <a href="login.html">Login</a>
-        <a href="minha-conta.html" aria-current="page">Minha Conta</a>
-        <a href="admin.html">Administrativo</a>
-        <a href="sobre.html">Sobre</a>
+        <a href="./index.html">Início</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./agendar.html">Agendar</a>
+        <a href="./login.html">Login</a>
+        <a href="./minha-conta.html" aria-current="page">Minha Conta</a>
+        <a href="./admin.html">Administrativo</a>
+        <a href="./sobre.html">Sobre</a>
       </nav>
     </div>
   </header>
@@ -329,7 +326,7 @@
         </div>
 
         <div class="perfil-acoes">
-          <a href="agendar.html" class="btn-conta btn-secundario">
+          <a href="./agendar.html" class="btn-conta btn-secundario">
             Novo agendamento
           </a>
 
@@ -354,14 +351,15 @@
     </div>
   </main>
 
- <footer class="rodape">
-  <div class="container">
-    Unique Beauty. Projeto de portfólio.
-  </div>
-</footer>
+  <footer class="rodape">
+    <div class="container">
+      Unique Beauty. Projeto de portfólio.
+    </div>
+  </footer>
+
   <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="js/api.js"></script>
+  <script src="./api.js"></script>
 
   <script>
     const listaAgendamentos =
@@ -507,7 +505,7 @@
         const cliente = await obterClienteLogado();
 
         if (!cliente) {
-          location.replace("login.html?redirect=minha-conta.html");
+          location.replace("./login.html?redirect=minha-conta.html");
           return;
         }
 
@@ -564,7 +562,7 @@
                 seu próximo momento de cuidado?
               </p>
 
-              <a href="agendar.html"
+              <a href="./agendar.html"
                  class="btn-conta btn-principal">
                 Agendar agora
               </a>
@@ -610,7 +608,7 @@
 
         try {
           await logoutCliente();
-          location.replace("login.html");
+          location.replace("./login.html");
 
         } catch (erro) {
           console.error("Erro ao sair:", erro);
