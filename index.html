@@ -1,75 +1,163 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<title>Unique Beauty | Realce o que há de mais único em você</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Unique Beauty: cabelo, unhas, sobrancelhas, estética e maquiagem. Agende seu horário!">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+
+  <title>Unique Beauty | Realce o que há de mais único em você</title>
 </head>
+
 <body>
+
   <header class="topo">
     <div class="container">
-    <a class="logo" href="index.html">
-  <img src="img/logo-ub.png" alt="">
-  <span>Unique Beauty</span>
-</a>
+
+      <a class="logo" href="./index.html">
+        <img src="./logo-ub.png" alt="Logo Unique Beauty">
+        <span>Unique Beauty</span>
+      </a>
+
       <nav class="menu">
-        <a href="index.html" aria-current="page">Início</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="agendar.html">Agendar</a> 
-        <a href="login.html" aria-current="page">Login</a>
-        <a href="admin.html">Administrativo</a> 
-        <a href="sobre.html">Sobre</a> 
+        <a href="./index.html" aria-current="page">Início</a>
+        <a href="./servicos.html">Serviços</a>
+        <a href="./agendar.html">Agendar</a>
+        <a href="./login.html">Login</a>
+        <a href="./admin.html">Administrativo</a>
+        <a href="./sobre.html">Sobre</a>
       </nav>
+
     </div>
   </header>
 
   <main>
-    <!-- HERO: a primeira coisa que a cliente vê -->
+
+    <!-- APRESENTAÇÃO PRINCIPAL -->
     <section class="hero">
       <div class="container">
+
         <div>
           <h1>Beleza única, assim como você.</h1>
-          <p>Cabelo, unhas, sobrancelhas, estética e maquiagem em um espaço pensado para você se sentir bem desde a chegada. Atendimento com calma e atenção ao seu jeito.</p>
-          <a class="botao" href="servicos.html">Ver serviços</a>
+
+          <p>
+            Cabelo, unhas, sobrancelhas, estética e maquiagem
+            em um espaço pensado para você se sentir bem desde
+            a chegada. Atendimento com calma e atenção ao seu jeito.
+          </p>
+
+          <a class="botao" href="./servicos.html">
+            Ver serviços
+          </a>
         </div>
-       <div class="arco">
-  <img src="img/salao.png" alt="Recepçãodo salão Unique Beauty">
-</div>
+
+        <div class="arco">
+          <img
+            src="./salao.png"
+            alt="Recepção do salão Unique Beauty"
+          >
+        </div>
+
       </div>
     </section>
 
-    <!-- CATEGORIAS: geradas pelo JavaScript a partir dos dados -->
+    <!-- CATEGORIAS DE SERVIÇOS -->
     <section class="secao nude">
       <div class="container">
+
         <h2>Cuidados para cada momento</h2>
-        <p class="intro">Escolha uma categoria e veja valores e duração de cada serviço.</p>
+
+        <p class="intro">
+          Escolha uma categoria e veja valores e duração de cada serviço.
+        </p>
+
         <div class="categorias" id="categorias"></div>
+
       </div>
     </section>
 
+    <!-- DIFERENCIAIS -->
     <section class="secao">
       <div class="container">
+
         <h2>Como cuidamos de você</h2>
-        <p class="intro">Poucas regras, e todas feitas para você ficar à vontade.</p>
+
+        <p class="intro">
+          Poucas regras, e todas feitas para você ficar à vontade.
+        </p>
+
         <div class="valores">
-          <div><h3>Acolhimento</h3><p>Você é recebida com atenção e tempo para explicar o que deseja.</p></div>
-          <div><h3>Individualidade</h3><p>Cada mulher tem um estilo, e ele guia o nosso trabalho.</p></div>
-          <div><h3>Transparência</h3><p>Preço e duração informados antes de você agendar.</p></div>
+
+          <div>
+            <h3>Acolhimento</h3>
+            <p>
+              Você é recebida com atenção e tempo para explicar
+              o que deseja.
+            </p>
+          </div>
+
+          <div>
+            <h3>Individualidade</h3>
+            <p>
+              Cada mulher tem um estilo, e ele guia o nosso trabalho.
+            </p>
+          </div>
+
+          <div>
+            <h3>Transparência</h3>
+            <p>
+              Preço e duração informados antes de você agendar.
+            </p>
+          </div>
+
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="rodape"><div class="container">Unique Beauty. Projeto de portfólio.</div></footer>
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="container">
+      Unique Beauty. Projeto de portfólio.
+    </div>
+  </footer>
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+  <!-- ARQUIVOS JAVASCRIPT -->
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+
+  <!-- CARREGAMENTO DOS SERVIÇOS -->
   <script>
-    listarServicos().then(s => mostrarCategorias(s, document.getElementById("categorias")));
+    if (
+      typeof listarServicos === "function" &&
+      typeof mostrarCategorias === "function"
+    ) {
+      listarServicos()
+        .then(servicos => {
+          mostrarCategorias(
+            servicos,
+            document.getElementById("categorias")
+          );
+        })
+        .catch(error => {
+          console.error("Erro ao carregar serviços:", error);
+        });
+    } else {
+      console.error("Funções de serviços não encontradas.");
+    }
   </script>
+
 </body>
 </html>
