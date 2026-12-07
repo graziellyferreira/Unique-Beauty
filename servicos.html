@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./css/style.css">
 
   <style>
     .catalogo-intro {
@@ -196,7 +196,7 @@
   <header class="topo">
     <div class="container">
       <a class="logo" href="./index.html">
-        <img src="./logo-ub.png" alt="Unique Beauty">
+        <img src="./img/logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
@@ -205,7 +205,6 @@
         <a href="./servicos.html" aria-current="page">Serviços</a>
         <a href="./agendar.html">Agendar</a>
         <a href="./login.html">Login</a>
-        <a href="./minha-conta.html">Minha Conta</a>
         <a href="./admin.html">Administrativo</a>
         <a href="./sobre.html">Sobre</a>
       </nav>
@@ -264,12 +263,9 @@
     </div>
   </footer>
 
-  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-
-  <!-- ARQUIVOS JAVASCRIPT -->
-  <script src="./api.js"></script>
-  <script src="./app.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
 
   <script>
     (() => {
@@ -392,8 +388,7 @@
         boxPacotes.replaceChildren();
 
         if (!pacotes.length) {
-          boxPacotes.textContent =
-            "Nenhum pacote disponível no momento.";
+          boxPacotes.textContent = "Nenhum pacote disponível no momento.";
           return;
         }
 
@@ -415,8 +410,7 @@
 
           const duracao = document.createElement("span");
           duracao.className = "pacote-duracao";
-          duracao.textContent =
-            `${pacote.duracao_min} minutos de experiência`;
+          duracao.textContent = `${pacote.duracao_min} minutos de experiência`;
 
           const subtitulo = document.createElement("h4");
           subtitulo.textContent = "O que está incluído:";
