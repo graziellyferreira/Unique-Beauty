@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=2">
 
   <style>
     .catalogo-intro {
@@ -195,18 +195,18 @@
 
   <header class="topo">
     <div class="container">
-      <a class="logo" href="./index.html">
-        <img src="./img/logo-ub.png" alt="Unique Beauty">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="./index.html">Início</a>
-        <a href="./servicos.html" aria-current="page">Serviços</a>
-        <a href="./agendar.html">Agendar</a>
-        <a href="./login.html">Login</a>
-        <a href="./admin.html">Administrativo</a>
-        <a href="./sobre.html">Sobre</a>
+        <a href="index.html">Início</a>
+        <a href="servicos.html" aria-current="page">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html" aria-current="page">Login</a>
+        <a href="admin.html">Administrativo</a>
+        <a href="sobre.html">Sobre</a>
       </nav>
     </div>
   </header>
@@ -232,7 +232,6 @@
 
       <section>
         <div class="filtros" id="filtros"></div>
-
         <div id="lista-servicos">
           <p class="mensagem-vazia">Carregando serviços...</p>
         </div>
@@ -264,8 +263,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="./js/api.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 
   <script>
     (() => {
