@@ -16,42 +16,44 @@ function configurarMenuAdmin() {
   const linkAdmin = document.getElementById("link-admin");
   const linkConta = document.getElementById("link-conta");
 
-  // Mantém os links ocultos inicialmente
-  if (linkAdmin) linkAdmin.hidden = true;
-  if (linkConta) linkConta.hidden = true;
-
+  // Esconde os links inicialmente
   function atualizarVisibilidade(session) {
-    const usuarioLogado = Boolean(session?.user);
-
-    const usuarioEhAdmin =
-      session?.user?.app_metadata?.role === "admin";
+    const usuario = session?.user || null;
 
     // Minha Conta: somente usuários autenticados
     if (linkConta) {
-      linkConta.hidden = !usuarioLogado;
+      linkConta.hidden = !usuario;
     }
 
     // Administrativo: somente administradores
+    const usuarioEhAdmin =
+      usuario?.app_metadata?.role === "admin";
+
     if (linkAdmin) {
       linkAdmin.hidden = !usuarioEhAdmin;
     }
   }
 
+  // Mantém tudo escondido até verificar a sessão
+  atualizarVisibilidade(null);
+
   // Verifica a sessão atual
   sb.auth.getSession()
     .then(({ data, error }) => {
       if (error) {
+        console.error("Erro ao verificar sessão:", error);
         atualizarVisibilidade(null);
         return;
       }
 
       atualizarVisibilidade(data.session);
     })
-    .catch(() => {
+    .catch(erro => {
+      console.error("Erro ao carregar sessão:", erro);
       atualizarVisibilidade(null);
     });
 
-  // Atualiza os menus quando ocorrer login, logout ou alteração de sessão
+  // Atualiza os menus quando ocorrer login ou logout
   sb.auth.onAuthStateChange((_event, session) => {
     atualizarVisibilidade(session);
   });
@@ -69,7 +71,10 @@ function obterUrlRetornoAuth() {
   return "https://graziellyferreira.github.io/Unique-Beauty/";
 }
 
+// =====================================================
 // CADASTRAR CLIENTE
+// =====================================================
+
 async function cadastrarCliente(dados) {
   const { data, error } = await sb.auth.signUp({
     email: dados.email.trim(),
@@ -88,7 +93,10 @@ async function cadastrarCliente(dados) {
   return data;
 }
 
+// =====================================================
 // LOGIN
+// =====================================================
+
 async function loginCliente(email, senha) {
   const { data, error } = await sb.auth.signInWithPassword({
     email: email.trim(),
@@ -100,14 +108,20 @@ async function loginCliente(email, senha) {
   return data;
 }
 
+// =====================================================
 // LOGOUT
+// =====================================================
+
 async function logoutCliente() {
   const { error } = await sb.auth.signOut();
 
   if (error) throw error;
 }
 
+// =====================================================
 // OBTER SESSÃO
+// =====================================================
+
 async function obterSessao() {
   const { data, error } = await sb.auth.getSession();
 
@@ -116,7 +130,10 @@ async function obterSessao() {
   return data.session;
 }
 
+// =====================================================
 // OBTER CLIENTE LOGADO
+// =====================================================
+
 async function obterClienteLogado() {
   const { data, error } = await sb.auth.getUser();
 
@@ -131,7 +148,10 @@ async function obterClienteLogado() {
   };
 }
 
+// =====================================================
 // RECUPERAR SENHA
+// =====================================================
+
 async function recuperarSenha(email) {
   const { error } = await sb.auth.resetPasswordForEmail(
     email.trim(),
@@ -143,7 +163,10 @@ async function recuperarSenha(email) {
   if (error) throw error;
 }
 
+// =====================================================
 // ATUALIZAR SENHA
+// =====================================================
+
 async function atualizarSenha(novaSenha) {
   const { data, error } = await sb.auth.updateUser({
     password: novaSenha
