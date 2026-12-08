@@ -5,187 +5,335 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <meta name="description" content="Conheça os serviços da Unique Beauty: cabelo, unhas, sobrancelhas, estética e maquiagem.">
+
   <title>Serviços | Unique Beauty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
-  
+
   <style>
+    :root {
+      --ub-fundo: #F8F4EF;
+      --ub-branco: #FFFFFF;
+      --ub-nude: #E8D8C8;
+      --ub-champagne: #D6C0A8;
+      --ub-dourado: #C5A572;
+      --ub-marrom: #302820;
+      --ub-texto: #806D5A;
+      --ub-borda: #E8D8C8;
+    }
+
+    body {
+      background: var(--ub-fundo);
+      color: var(--ub-marrom);
+    }
+
+    /* INTRODUÇÃO */
+
     .catalogo-intro {
-      text-align: center;
       max-width: 680px;
       margin: 0 auto 35px;
-      color: #806d5a;
-      line-height: 1.7;
+      text-align: center;
     }
+
+    .catalogo-intro p {
+      color: var(--ub-texto);
+      line-height: 1.8;
+    }
+
+    /* FILTROS */
 
     .filtros {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 35px;
+      margin: 30px auto 35px;
     }
 
     .filtro {
-      border: 1px solid #D6C0A8;
-      background: transparent;
-      color: #302820;
-      padding: 10px 18px;
+      border: 1px solid var(--ub-champagne);
+      background: var(--ub-branco);
+      color: var(--ub-marrom);
+      padding: 10px 19px;
       border-radius: 30px;
+      font: inherit;
+      font-size: .88rem;
       cursor: pointer;
-      font-family: inherit;
       transition: .2s;
     }
 
     .filtro:hover,
-    .filtro[aria-pressed="true"] {
-      background: #302820;
-      color: #F8F4EF;
-      border-color: #302820;
+    .filtro.ativo {
+      background: var(--ub-marrom);
+      border-color: var(--ub-marrom);
+      color: white;
     }
+
+    /* GRUPOS DE SERVIÇOS */
 
     .grupo {
-      margin-bottom: 35px;
+      margin-bottom: 45px;
     }
 
-    .grupo h2,
-    .titulo-pacotes {
-      font-family: "Cormorant Garamond", serif;
+    .grupo h2 {
+      font-family: var(--fonte-titulo);
       font-size: 2rem;
-      color: #302820;
-      border-bottom: 1px solid #D6C0A8;
+      color: var(--ub-marrom);
+      margin-bottom: 20px;
       padding-bottom: 10px;
-      margin-bottom: 15px;
+      border-bottom: 1px solid var(--ub-borda);
+    }
+
+    .grupo h2::after {
+      content: "";
+      display: block;
+      width: 55px;
+      height: 2px;
+      background: var(--ub-dourado);
+      margin-top: 10px;
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .servico {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 17px 5px;
-      border-bottom: 1px solid #E8D8C8;
+      background: var(--ub-branco);
+      border: 1px solid var(--ub-borda);
+      border-radius: 12px;
+      padding: 21px;
+      transition: .2s;
+      min-width: 0;
+    }
+
+    .servico:hover {
+      border-color: var(--ub-dourado);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(48, 40, 32, .05);
     }
 
     .servico-info {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 8px;
     }
 
     .servico-nome {
-      font-weight: 600;
-      color: #302820;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ub-marrom);
     }
 
     .servico-descricao {
+      color: var(--ub-texto);
       font-size: .9rem;
-      color: #806d5a;
-      line-height: 1.5;
+      line-height: 1.65;
+    }
+
+    .servico-detalhes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F0E8DF;
     }
 
     .servico-duracao {
-      font-size: .85rem;
-      color: #9a826d;
+      color: var(--ub-texto);
+      font-size: .84rem;
     }
 
     .preco {
-      font-weight: 600;
       color: #947448;
+      font-weight: 700;
       white-space: nowrap;
     }
 
+    /* ESTADOS */
+
+    .mensagem-catalogo {
+      background: white;
+      border: 1px solid var(--ub-borda);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      color: var(--ub-texto);
+      line-height: 1.6;
+    }
+
+    /* PACOTES */
+
     .secao-pacotes {
-      margin: 65px 0;
+      margin-top: 60px;
+      padding-top: 35px;
+      border-top: 1px solid var(--ub-borda);
+    }
+
+    .secao-pacotes > h2 {
+      font-family: var(--fonte-titulo);
+      font-size: 2.3rem;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     .pacotes-intro {
-      color: #806d5a;
-      margin-bottom: 25px;
-      line-height: 1.6;
+      text-align: center;
+      color: var(--ub-texto);
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 30px;
     }
 
     .pacotes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .pacote-card {
-      background: #fff;
-      border: 1px solid #E8D8C8;
-      border-radius: 14px;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      box-shadow: 0 5px 18px rgba(48, 40, 32, .05);
+      background: white;
+      border: 1px solid var(--ub-borda);
+      border-radius: 13px;
+      padding: 24px;
+      transition: .2s;
+    }
+
+    .pacote-card:hover {
+      border-color: var(--ub-dourado);
+      transform: translateY(-2px);
     }
 
     .pacote-card h3 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: var(--fonte-titulo);
       font-size: 1.7rem;
-      color: #302820;
+      margin-bottom: 10px;
+      color: var(--ub-marrom);
     }
 
-    .pacote-descricao {
-      color: #806d5a;
-      font-size: .92rem;
-      line-height: 1.6;
+    .pacote-card p {
+      color: var(--ub-texto);
+      font-size: .9rem;
+      line-height: 1.65;
+      margin-bottom: 15px;
+    }
+
+    .pacote-card ul {
+      padding-left: 20px;
+      margin: 15px 0;
+      color: var(--ub-texto);
+      line-height: 1.8;
+      font-size: .88rem;
+    }
+
+    .pacote-detalhes {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid #F0E8DF;
+      padding-top: 14px;
+      margin-top: 15px;
     }
 
     .pacote-preco {
-      font-size: 1.35rem;
-      font-weight: 600;
       color: #947448;
+      font-weight: 700;
     }
 
     .pacote-duracao {
-      font-size: .9rem;
-      color: #806d5a;
-    }
-
-    .pacote-card h4 {
-      font-size: .95rem;
-      color: #302820;
-      margin-top: 5px;
-    }
-
-    .pacote-itens {
-      padding-left: 19px;
-      color: #806d5a;
-      font-size: .9rem;
-      line-height: 1.8;
-    }
-
-    .pacote-aviso {
-      margin-top: auto;
-      padding-top: 13px;
-      border-top: 1px solid #E8D8C8;
-      color: #947448;
+      color: var(--ub-texto);
       font-size: .85rem;
     }
 
-    .mensagem-vazia {
+    .aviso-pacotes {
+      margin-top: 20px;
       text-align: center;
-      color: #806d5a;
-      padding: 30px 10px;
+      color: var(--ub-texto);
+      font-size: .88rem;
     }
 
-    @media (max-width: 600px) {
-      .servico {
-        gap: 10px;
+    /* CHAMADA PARA AGENDAMENTO */
+
+    .chamada-agendamento {
+      background: var(--ub-off-white, #F8F4EF);
+      padding: 65px 20px;
+      margin-top: 55px;
+      text-align: center;
+      border-top: 1px solid var(--ub-borda);
+    }
+
+    .chamada-agendamento h2 {
+      font-family: var(--fonte-titulo);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--ub-marrom);
+      margin-bottom: 12px;
+    }
+
+    .chamada-agendamento p {
+      color: var(--ub-texto);
+      line-height: 1.7;
+      margin: 0 auto 25px;
+      max-width: 550px;
+    }
+
+    .botao-agendar {
+      display: inline-block;
+      padding: 14px 30px;
+      background: var(--ub-marrom);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .botao-agendar:hover {
+      background: #514337;
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 700px) {
+      .servicos-grid,
+      .pacotes-grid {
+        grid-template-columns: 1fr;
       }
 
-      .servico-descricao {
-        max-width: 230px;
+      .grupo h2 {
+        font-size: 1.8rem;
       }
 
-      .preco {
-        font-size: .9rem;
+      .secao-pacotes > h2,
+      .chamada-agendamento h2 {
+        font-size: 2rem;
+      }
+
+      .filtros {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding: 3px 2px 12px;
+      }
+
+      .filtro {
+        flex: 0 0 auto;
+      }
+
+      .chamada-agendamento {
+        padding: 45px 18px;
       }
     }
   </style>
@@ -193,32 +341,37 @@
 
 <body>
 
+  <!-- CABEÇALHO -->
+
   <header class="topo">
     <div class="container">
 
-      <a class="logo" href="./index.html">
-        <img src="./logo-ub.png" alt="Logo Unique Beauty">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="./index.html">Início</a>
-        <a href="./servicos.html" aria-current="page">Serviços</a>
-        <a href="./agendar.html">Agendar</a>
-        <a href="./login.html">Login</a>
-        <a href="./admin.html">Administrativo</a>
-        <a href="./sobre.html">Sobre</a>
+        <a href="index.html">Início</a>
+        <a href="servicos.html" aria-current="page">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html">Login</a>
+        <a href="minha-conta.html" id="link-conta" hidden>Minha Conta</a>
+        <a href="admin.html" id="link-admin" hidden>Administrativo</a>
+        <a href="sobre.html">Sobre</a>
       </nav>
 
     </div>
   </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
 
   <main>
 
     <section class="pagina-titulo">
       <div class="container">
         <h1>Nossos Serviços</h1>
-        <p>Beleza, cuidado e experiências pensadas para você.</p>
+        <p>Conheça os cuidados e experiências da Unique Beauty.</p>
       </div>
     </section>
 
@@ -226,40 +379,76 @@
 
       <section class="catalogo-intro">
         <p>
-          Descubra nossos tratamentos e serviços de beleza.
-          Escolha sua experiência e encontre o cuidado ideal
-          para valorizar sua beleza.
+          Conheça todos os serviços oferecidos pela Unique Beauty.
+          Consulte as categorias, descrições, duração e valores
+          de cada experiência.
         </p>
       </section>
 
-      <section>
+      <!-- FILTROS -->
 
-        <div class="filtros" id="filtros"></div>
+      <div class="filtros" id="filtros">
+        <button class="filtro ativo" type="button" data-categoria="Todos">
+          Todos
+        </button>
+      </div>
 
-        <div id="lista-servicos">
-          <p class="mensagem-vazia">Carregando serviços...</p>
-        </div>
+      <!-- LISTAGEM DE SERVIÇOS -->
 
+      <section id="lista-servicos" aria-live="polite">
+        <p class="mensagem-catalogo">
+          Carregando serviços...
+        </p>
       </section>
+
+      <!-- PACOTES -->
 
       <section class="secao-pacotes">
 
-        <h2 class="titulo-pacotes">Pacotes Especiais</h2>
+        <h2>Pacotes especiais</h2>
 
         <p class="pacotes-intro">
-          Experiências exclusivas que combinam diferentes
-          cuidados em um único momento.
+          Combinações especiais de cuidados para tornar
+          sua experiência ainda mais completa.
         </p>
 
-        <div id="lista-pacotes" class="pacotes-grid">
-          <p class="mensagem-vazia">Carregando pacotes...</p>
+        <div class="pacotes-grid" id="lista-pacotes">
+          <p class="mensagem-catalogo">
+            Carregando pacotes...
+          </p>
         </div>
+
+        <p class="aviso-pacotes">
+          Para informações sobre os pacotes, consulte a disponibilidade
+          diretamente com a Unique Beauty.
+        </p>
 
       </section>
 
     </div>
 
+    <!-- CHAMADA PARA AGENDAMENTO -->
+
+    <section class="chamada-agendamento">
+      <div class="container">
+
+        <h2>Seu momento de cuidado começa aqui.</h2>
+
+        <p>
+          Escolha seus procedimentos favoritos e reserve
+          um horário na Unique Beauty.
+        </p>
+
+        <a href="agendar.html" class="botao-agendar">
+          Agende seu momento
+        </a>
+
+      </div>
+    </section>
+
   </main>
+
+  <!-- RODAPÉ -->
 
   <footer class="rodape">
     <div class="container">
@@ -267,45 +456,84 @@
     </div>
   </footer>
 
-  <!-- SUPABASE -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <!-- SCRIPTS -->
 
-  <!-- ARQUIVOS JAVASCRIPT -->
-  <script src="./api.js"></script>
-  <script src="./app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 
   <script>
     (() => {
+      "use strict";
+
+      const filtros = document.getElementById("filtros");
+      const listaServicos = document.getElementById("lista-servicos");
+      const listaPacotes = document.getElementById("lista-pacotes");
+
+      let servicos = [];
+      let pacotes = [];
+      let categoriaAtiva = "Todos";
 
       const brl = valor =>
-        Number(valor).toLocaleString("pt-BR", {
+        Number(valor || 0).toLocaleString("pt-BR", {
           style: "currency",
           currency: "BRL"
         });
 
-      const boxFiltros = document.getElementById("filtros");
-      const boxLista = document.getElementById("lista-servicos");
-      const boxPacotes = document.getElementById("lista-pacotes");
+      function formatarDuracao(minutos) {
+        const valor = Number(minutos || 0);
 
-      const porCategoria = new Map();
+        if (!valor) return "Duração não informada";
 
-      let categoriaAtiva = "Todos";
+        const horas = Math.floor(valor / 60);
+        const restantes = valor % 60;
 
-      // =========================================
-      // SERVIÇOS
-      // =========================================
+        if (horas && restantes) {
+          return `${horas}h ${restantes}min`;
+        }
+
+        if (horas) {
+          return `${horas}h`;
+        }
+
+        return `${restantes} min`;
+      }
+
+      function mostrarMensagem(container, mensagem) {
+        container.replaceChildren();
+
+        const texto = document.createElement("p");
+        texto.className = "mensagem-catalogo";
+        texto.textContent = mensagem;
+
+        container.appendChild(texto);
+      }
+
+      // FILTROS DE CATEGORIA
 
       function desenharFiltros() {
+        filtros.replaceChildren();
 
-        boxFiltros.replaceChildren();
+        const categorias = [
+          "Todos",
+          ...new Set(
+            servicos
+              .map(servico => servico.categoria)
+              .filter(Boolean)
+          )
+        ];
 
-        ["Todos", ...porCategoria.keys()].forEach(categoria => {
-
+        categorias.forEach(categoria => {
           const botao = document.createElement("button");
 
           botao.type = "button";
           botao.className = "filtro";
           botao.textContent = categoria;
+          botao.dataset.categoria = categoria;
+
+          if (categoria === categoriaAtiva) {
+            botao.classList.add("ativo");
+          }
 
           botao.setAttribute(
             "aria-pressed",
@@ -314,27 +542,71 @@
 
           botao.addEventListener("click", () => {
             categoriaAtiva = categoria;
-            desenharServicos();
+
             desenharFiltros();
+            desenharServicos();
           });
 
-          boxFiltros.appendChild(botao);
-
+          filtros.appendChild(botao);
         });
       }
 
+      // CARTÕES DE SERVIÇOS
+
+      function criarCartaoServico(servico) {
+        const cartao = document.createElement("article");
+        cartao.className = "servico";
+
+        const info = document.createElement("div");
+        info.className = "servico-info";
+
+        const nome = document.createElement("h3");
+        nome.className = "servico-nome";
+        nome.textContent = servico.nome;
+
+        const descricao = document.createElement("p");
+        descricao.className = "servico-descricao";
+        descricao.textContent =
+          servico.descricao || "Atendimento personalizado Unique Beauty.";
+
+        const detalhes = document.createElement("div");
+        detalhes.className = "servico-detalhes";
+
+        const duracao = document.createElement("span");
+        duracao.className = "servico-duracao";
+        duracao.textContent =
+          `◷ ${formatarDuracao(servico.duracao_min)}`;
+
+        const preco = document.createElement("span");
+        preco.className = "preco";
+        preco.textContent = brl(servico.preco);
+
+        detalhes.append(duracao, preco);
+        info.append(nome, descricao, detalhes);
+        cartao.appendChild(info);
+
+        return cartao;
+      }
+
+      // DESENHAR SERVIÇOS AGRUPADOS
+
       function desenharServicos() {
+        listaServicos.replaceChildren();
 
-        boxLista.replaceChildren();
+        const categorias = categoriaAtiva === "Todos"
+          ? [...new Set(servicos.map(s => s.categoria).filter(Boolean))]
+          : [categoriaAtiva];
 
-        porCategoria.forEach((itens, categoria) => {
+        let encontrou = false;
 
-          if (
-            categoriaAtiva !== "Todos" &&
-            categoriaAtiva !== categoria
-          ) {
-            return;
-          }
+        categorias.forEach(categoria => {
+          const itens = servicos.filter(
+            servico => servico.categoria === categoria
+          );
+
+          if (!itens.length) return;
+
+          encontrou = true;
 
           const grupo = document.createElement("section");
           grupo.className = "grupo";
@@ -342,153 +614,121 @@
           const titulo = document.createElement("h2");
           titulo.textContent = categoria;
 
-          grupo.appendChild(titulo);
+          const grade = document.createElement("div");
+          grade.className = "servicos-grid";
 
           itens.forEach(servico => {
-
-            const linha = document.createElement("div");
-            linha.className = "servico";
-
-            const info = document.createElement("div");
-            info.className = "servico-info";
-
-            const nome = document.createElement("span");
-            nome.className = "servico-nome";
-            nome.textContent = servico.nome;
-
-            const descricao = document.createElement("span");
-            descricao.className = "servico-descricao";
-            descricao.textContent =
-              servico.descricao || "Atendimento personalizado.";
-
-            const duracao = document.createElement("small");
-            duracao.className = "servico-duracao";
-            duracao.textContent = `${servico.duracao_min} minutos`;
-
-            info.append(nome, descricao, duracao);
-
-            const preco = document.createElement("span");
-            preco.className = "preco";
-            preco.textContent = brl(servico.preco);
-
-            linha.append(info, preco);
-
-            grupo.appendChild(linha);
-
+            grade.appendChild(criarCartaoServico(servico));
           });
 
-          boxLista.appendChild(grupo);
-
+          grupo.append(titulo, grade);
+          listaServicos.appendChild(grupo);
         });
 
-        if (!boxLista.children.length) {
-          boxLista.textContent = "Nenhum serviço encontrado.";
+        if (!encontrou) {
+          mostrarMensagem(
+            listaServicos,
+            "Nenhum serviço disponível nesta categoria."
+          );
         }
       }
 
-      // =========================================
       // PACOTES
-      // =========================================
 
-      function desenharPacotes(pacotes) {
+      function criarCartaoPacote(pacote) {
+        const cartao = document.createElement("article");
+        cartao.className = "pacote-card";
 
-        boxPacotes.replaceChildren();
+        const nome = document.createElement("h3");
+        nome.textContent = pacote.nome;
+
+        const descricao = document.createElement("p");
+        descricao.textContent =
+          pacote.descricao || "Uma combinação especial de cuidados.";
+
+        cartao.append(nome, descricao);
+
+        const itensPacote = document.createElement("ul");
+
+        const itens = pacote.servicos || pacote.itens || [];
+
+        if (Array.isArray(itens) && itens.length) {
+          itens.forEach(item => {
+            const li = document.createElement("li");
+
+            li.textContent =
+              typeof item === "string"
+                ? item
+                : item.nome || item.servico_nome || "Serviço incluído";
+
+            itensPacote.appendChild(li);
+          });
+
+          cartao.appendChild(itensPacote);
+        }
+
+        const detalhes = document.createElement("div");
+        detalhes.className = "pacote-detalhes";
+
+        const preco = document.createElement("span");
+        preco.className = "pacote-preco";
+        preco.textContent = brl(pacote.preco);
+
+        const duracao = document.createElement("span");
+        duracao.className = "pacote-duracao";
+        duracao.textContent = formatarDuracao(pacote.duracao_min);
+
+        detalhes.append(preco, duracao);
+        cartao.appendChild(detalhes);
+
+        return cartao;
+      }
+
+      function desenharPacotes() {
+        listaPacotes.replaceChildren();
 
         if (!pacotes.length) {
-          boxPacotes.textContent = "Nenhum pacote disponível no momento.";
+          mostrarMensagem(
+            listaPacotes,
+            "No momento, não há pacotes disponíveis."
+          );
           return;
         }
 
         pacotes.forEach(pacote => {
-
-          const card = document.createElement("article");
-          card.className = "pacote-card";
-
-          const titulo = document.createElement("h3");
-          titulo.textContent = pacote.nome;
-
-          const descricao = document.createElement("p");
-          descricao.className = "pacote-descricao";
-          descricao.textContent = pacote.descricao || "";
-
-          const preco = document.createElement("div");
-          preco.className = "pacote-preco";
-          preco.textContent = brl(pacote.preco);
-
-          const duracao = document.createElement("span");
-          duracao.className = "pacote-duracao";
-          duracao.textContent = `${pacote.duracao_min} minutos de experiência`;
-
-          const subtitulo = document.createElement("h4");
-          subtitulo.textContent = "O que está incluído:";
-
-          const lista = document.createElement("ul");
-          lista.className = "pacote-itens";
-
-          pacote.servicos.forEach(servico => {
-            const item = document.createElement("li");
-            item.textContent = servico.nome;
-            lista.appendChild(item);
-          });
-
-          const aviso = document.createElement("p");
-          aviso.className = "pacote-aviso";
-          aviso.textContent = "Agendamento dos pacotes em breve.";
-
-          card.append(
-            titulo,
-            descricao,
-            preco,
-            duracao,
-            subtitulo,
-            lista,
-            aviso
-          );
-
-          boxPacotes.appendChild(card);
-
+          listaPacotes.appendChild(criarCartaoPacote(pacote));
         });
       }
 
-      // =========================================
-      // INICIALIZAÇÃO
-      // =========================================
+      // CARREGAMENTO DO CATÁLOGO
 
       async function carregarCatalogo() {
-
         try {
-
-          const [servicos, pacotes] = await Promise.all([
+          const [dadosServicos, dadosPacotes] = await Promise.all([
             listarServicos(),
             listarPacotes()
           ]);
 
-          servicos.forEach(servico => {
-
-            if (!porCategoria.has(servico.categoria)) {
-              porCategoria.set(servico.categoria, []);
-            }
-
-            porCategoria.get(servico.categoria).push(servico);
-
-          });
+          servicos = dadosServicos || [];
+          pacotes = dadosPacotes || [];
 
           desenharFiltros();
           desenharServicos();
-          desenharPacotes(pacotes);
+          desenharPacotes();
 
         } catch (erro) {
-
           console.error("Erro ao carregar catálogo:", erro);
 
-          boxLista.textContent =
-            "Não foi possível carregar os serviços.";
+          mostrarMensagem(
+            listaServicos,
+            "Não foi possível carregar os serviços. Atualize a página e tente novamente."
+          );
 
-          boxPacotes.textContent =
-            "Não foi possível carregar os pacotes.";
-
+          mostrarMensagem(
+            listaPacotes,
+            "Não foi possível carregar os pacotes."
+          );
         }
-
       }
 
       carregarCatalogo();

@@ -609,3 +609,47 @@ a {
     gap: 42px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.chamada-agendamento {
+  background: var(--off-white);
+  padding: 65px 20px;
+  margin-top: 50px;
+  text-align: center;
+}
+
+.chamada-agendamento h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 2.5rem;
+  color: var(--marrom-profundo);
+  margin-bottom: 12px;
+}
+
+.chamada-agendamento p {
+  color: var(--suave);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.botao-agendar {
+  display: inline-block;
+  padding: 14px 30px;
+  background: var(--marrom-profundo);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.botao-agendar:hover {
+  background: #514337;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .chamada-agendamento h2 {
+    font-size: 2rem;
+  }
+}

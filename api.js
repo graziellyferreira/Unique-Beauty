@@ -9,12 +9,64 @@ const sb = window.supabase.createClient(
 );
 
 // =====================================================
+// CONTROLE DOS MENUS: CONTA E ADMINISTRATIVO
+// =====================================================
+
+function configurarMenuAdmin() {
+  const linkAdmin = document.getElementById("link-admin");
+  const linkConta = document.getElementById("link-conta");
+
+  // Mantém os links ocultos inicialmente
+  if (linkAdmin) linkAdmin.hidden = true;
+  if (linkConta) linkConta.hidden = true;
+
+  function atualizarVisibilidade(session) {
+    const usuarioLogado = Boolean(session?.user);
+
+    const usuarioEhAdmin =
+      session?.user?.app_metadata?.role === "admin";
+
+    // Minha Conta: somente usuários autenticados
+    if (linkConta) {
+      linkConta.hidden = !usuarioLogado;
+    }
+
+    // Administrativo: somente administradores
+    if (linkAdmin) {
+      linkAdmin.hidden = !usuarioEhAdmin;
+    }
+  }
+
+  // Verifica a sessão atual
+  sb.auth.getSession()
+    .then(({ data, error }) => {
+      if (error) {
+        atualizarVisibilidade(null);
+        return;
+      }
+
+      atualizarVisibilidade(data.session);
+    })
+    .catch(() => {
+      atualizarVisibilidade(null);
+    });
+
+  // Atualiza os menus quando ocorrer login, logout ou alteração de sessão
+  sb.auth.onAuthStateChange((_event, session) => {
+    atualizarVisibilidade(session);
+  });
+}
+
+// Executa o controle dos menus
+configurarMenuAdmin();
+
+// =====================================================
 // AUTENTICAÇÃO
 // =====================================================
 
 // Endereço padrão para retorno de confirmação e recuperação
 function obterUrlRetornoAuth() {
-  return "http://192.168.100.251:5500/login.html";
+  return "https://graziellyferreira.github.io/Unique-Beauty/";
 }
 
 // CADASTRAR CLIENTE
@@ -279,4 +331,3 @@ async function cancelarAgendamento(agendamentoId) {
 
   return data;
 }
-

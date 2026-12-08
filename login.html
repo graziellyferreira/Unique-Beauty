@@ -12,7 +12,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="css/style.css">
 
   <style>
     .login-section {
@@ -160,19 +160,19 @@
   <header class="topo">
     <div class="container">
 
-      <a class="logo" href="./index.html">
-        <img src="./logo-ub.png" alt="Logo Unique Beauty">
+      <a class="logo" href="index.html">
+        <img src="img/logo-ub.png" alt="Logo Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="./index.html">Início</a>
-        <a href="./servicos.html">Serviços</a>
-        <a href="./agendar.html">Agendar</a>
-        <a href="./login.html" aria-current="page">Login</a>
-        <a href="./minha-conta.html">Minha Conta</a>
-        <a href="./admin.html">Administrativo</a>
-        <a href="./sobre.html">Sobre</a>
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html" aria-current="page">Login</a>
+        <a href="minha-conta.html" id="link-conta" hidden>Minha Conta</a>
+        <a href="admin.html" id="link-admin" hidden>Administrativo</a>
+        <a href="sobre.html">Sobre</a>
       </nav>
 
     </div>
@@ -407,7 +407,7 @@
 
   <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="./api.js"></script>
+  <script src="js/api.js"></script>
 
   <script>
 
@@ -425,7 +425,7 @@
         return destino;
       }
 
-      return "./minha-conta.html";
+      return "minha-conta.html";
     }
 
     function continuar() {
@@ -684,7 +684,7 @@
         document.getElementById("formNovaSenha").reset();
 
         setTimeout(() => {
-          location.replace("./login.html");
+          location.replace("login.html");
         }, 2000);
 
       } catch (erro) {
@@ -777,7 +777,6 @@
 
         try {
 
-          // O cliente Supabase processa o retorno e recupera a sessão.
           const sessao = await obterSessao();
 
           mostrarTela("Login");
@@ -800,7 +799,6 @@
 
           }
 
-          // Limpa os parâmetros de confirmação da barra de endereço.
           history.replaceState(
             {},
             document.title,
