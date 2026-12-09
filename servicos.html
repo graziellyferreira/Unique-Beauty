@@ -4,15 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="description" content="Conheça os serviços da Unique Beauty: cabelo, unhas, sobrancelhas, estética e maquiagem.">
 
   <title>Serviços | Unique Beauty</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 
   <style>
     :root {
@@ -31,6 +33,8 @@
       color: var(--ub-marrom);
     }
 
+    /* INTRODUÇÃO */
+
     .catalogo-intro {
       max-width: 680px;
       margin: 0 auto 35px;
@@ -41,6 +45,8 @@
       color: var(--ub-texto);
       line-height: 1.8;
     }
+
+    /* FILTROS */
 
     .filtros {
       display: flex;
@@ -68,6 +74,8 @@
       border-color: var(--ub-marrom);
       color: white;
     }
+
+    /* GRUPOS DE SERVIÇOS */
 
     .grupo {
       margin-bottom: 45px;
@@ -152,6 +160,8 @@
       white-space: nowrap;
     }
 
+    /* ESTADOS */
+
     .mensagem-catalogo {
       background: white;
       border: 1px solid var(--ub-borda);
@@ -161,6 +171,8 @@
       color: var(--ub-texto);
       line-height: 1.6;
     }
+
+    /* PACOTES */
 
     .secao-pacotes {
       margin-top: 60px;
@@ -251,6 +263,8 @@
       font-size: .88rem;
     }
 
+    /* CHAMADA PARA AGENDAMENTO */
+
     .chamada-agendamento {
       background: var(--ub-off-white, #F8F4EF);
       padding: 65px 20px;
@@ -290,6 +304,8 @@
       transform: translateY(-2px);
     }
 
+    /* RESPONSIVIDADE */
+
     @media (max-width: 700px) {
       .servicos-grid,
       .pacotes-grid {
@@ -326,8 +342,10 @@
 <body>
 
   <!-- CABEÇALHO -->
+
   <header class="topo">
     <div class="container">
+
       <a class="logo" href="index.html">
         <img src="logo-ub.png" alt="Unique Beauty">
         <span>Unique Beauty</span>
@@ -342,10 +360,12 @@
         <a href="admin.html" id="link-admin" hidden>Administrativo</a>
         <a href="sobre.html">Sobre</a>
       </nav>
+
     </div>
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
+
   <main>
 
     <section class="pagina-titulo">
@@ -366,6 +386,7 @@
       </section>
 
       <!-- FILTROS -->
+
       <div class="filtros" id="filtros">
         <button class="filtro ativo" type="button" data-categoria="Todos">
           Todos
@@ -373,6 +394,7 @@
       </div>
 
       <!-- LISTAGEM DE SERVIÇOS -->
+
       <section id="lista-servicos" aria-live="polite">
         <p class="mensagem-catalogo">
           Carregando serviços...
@@ -380,7 +402,9 @@
       </section>
 
       <!-- PACOTES -->
+
       <section class="secao-pacotes">
+
         <h2>Pacotes especiais</h2>
 
         <p class="pacotes-intro">
@@ -398,13 +422,16 @@
           Para informações sobre os pacotes, consulte a disponibilidade
           diretamente com a Unique Beauty.
         </p>
+
       </section>
 
     </div>
 
     <!-- CHAMADA PARA AGENDAMENTO -->
+
     <section class="chamada-agendamento">
       <div class="container">
+
         <h2>Seu momento de cuidado começa aqui.</h2>
 
         <p>
@@ -415,12 +442,14 @@
         <a href="agendar.html" class="botao-agendar">
           Agende seu momento
         </a>
+
       </div>
     </section>
 
   </main>
 
   <!-- RODAPÉ -->
+
   <footer class="rodape">
     <div class="container">
       Unique Beauty. Projeto de portfólio.
@@ -428,6 +457,7 @@
   </footer>
 
   <!-- SCRIPTS -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="api.js"></script>
   <script src="app.js"></script>
@@ -480,6 +510,7 @@
       }
 
       // FILTROS DE CATEGORIA
+
       function desenharFiltros() {
         filtros.replaceChildren();
 
@@ -511,6 +542,7 @@
 
           botao.addEventListener("click", () => {
             categoriaAtiva = categoria;
+
             desenharFiltros();
             desenharServicos();
           });
@@ -520,6 +552,7 @@
       }
 
       // CARTÕES DE SERVIÇOS
+
       function criarCartaoServico(servico) {
         const cartao = document.createElement("article");
         cartao.className = "servico";
@@ -556,6 +589,7 @@
       }
 
       // DESENHAR SERVIÇOS AGRUPADOS
+
       function desenharServicos() {
         listaServicos.replaceChildren();
 
@@ -599,7 +633,8 @@
         }
       }
 
-      // CARTÕES DE PACOTES
+      // PACOTES
+
       function criarCartaoPacote(pacote) {
         const cartao = document.createElement("article");
         cartao.className = "pacote-card";
@@ -614,6 +649,7 @@
         cartao.append(nome, descricao);
 
         const itensPacote = document.createElement("ul");
+
         const itens = pacote.servicos || pacote.itens || [];
 
         if (Array.isArray(itens) && itens.length) {
@@ -665,48 +701,28 @@
       }
 
       // CARREGAMENTO DO CATÁLOGO
+
       async function carregarCatalogo() {
-
-        // Carrega os serviços independentemente dos pacotes.
         try {
-          if (typeof listarServicos !== "function") {
-            throw new Error(
-              "A função listarServicos não foi encontrada. Verifique o carregamento do api.js."
-            );
-          }
-
-          const dadosServicos = await listarServicos();
+          const [dadosServicos, dadosPacotes] = await Promise.all([
+            listarServicos(),
+            listarPacotes()
+          ]);
 
           servicos = dadosServicos || [];
+          pacotes = dadosPacotes || [];
 
           desenharFiltros();
           desenharServicos();
+          desenharPacotes();
 
         } catch (erro) {
-          console.error("Erro ao carregar serviços:", erro);
+          console.error("Erro ao carregar catálogo:", erro);
 
           mostrarMensagem(
             listaServicos,
             "Não foi possível carregar os serviços. Atualize a página e tente novamente."
           );
-        }
-
-        // Carrega os pacotes separadamente.
-        try {
-          if (typeof listarPacotes !== "function") {
-            throw new Error(
-              "A função listarPacotes não foi encontrada. Verifique o carregamento do api.js."
-            );
-          }
-
-          const dadosPacotes = await listarPacotes();
-
-          pacotes = dadosPacotes || [];
-
-          desenharPacotes();
-
-        } catch (erro) {
-          console.error("Erro ao carregar pacotes:", erro);
 
           mostrarMensagem(
             listaPacotes,
