@@ -7,31 +7,50 @@
 
   <title>Sobre | Unique Beauty</title>
 
+  <meta name="description" content="Conheça a Unique Beauty, um espaço feito para o cuidado e bem-estar feminino.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 
 <body>
+
   <header class="topo">
     <div class="container">
-      <a class="logo" href="./index.html">
-        <img src="./logo-ub.png" alt="Logo Unique Beauty">
+
+      <a class="logo" href="index.html">
+        <img src="logo-ub.png" alt="Logo Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
       <nav class="menu">
-        <a href="./index.html">Início</a>
-        <a href="./servicos.html">Serviços</a>
-        <a href="./agendar.html">Agendar</a>
-        <a href="./login.html">Login</a>
-        <a href="./admin.html">Administrativo</a>
-        <a href="./sobre.html" aria-current="page">Sobre</a>
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="agendar.html">Agendar</a>
+        <a href="login.html">Login</a>
+
+        <a href="admin.html" id="link-admin" hidden>
+          Administrativo
+        </a>
+
+        <a href="sobre.html" aria-current="page">Sobre</a>
       </nav>
+
     </div>
   </header>
 
   <main>
+
     <section class="pagina-titulo">
       <div class="container">
         <h1>Sobre a Unique Beauty</h1>
@@ -41,19 +60,32 @@
 
     <section class="secao">
       <div class="container sobre-grid">
+
         <div class="sobre-texto">
-          <p>A Unique Beauty nasceu da ideia de que cuidado não precisa ter pressa. Aqui, cada atendimento começa com uma conversa: entendemos o que você quer e indicamos o que combina com o seu estilo.</p>
+          <p>
+            A Unique Beauty nasceu da ideia de que cuidado não precisa ter pressa.
+            Aqui, cada atendimento começa com uma conversa: entendemos o que você
+            quer e indicamos o que combina com o seu estilo.
+          </p>
 
-          <p>Reunimos cabelo, unhas, sobrancelhas, estética e maquiagem em um só lugar, com profissionais que gostam de explicar o que estão fazendo e respeitam o seu tempo.</p>
+          <p>
+            Reunimos cabelo, unhas, sobrancelhas, estética e maquiagem em um só
+            lugar, com profissionais que gostam de explicar o que estão fazendo
+            e respeitam o seu tempo.
+          </p>
 
-          <p>Os valores e a duração de cada serviço ficam à vista no site, para você escolher com tranquilidade antes de agendar.</p>
+          <p>
+            Os valores e a duração de cada serviço ficam à vista no site,
+            para você escolher com tranquilidade antes de agendar.
+          </p>
 
-          <a class="botao" href="./agendar.html">Agendar horário</a>
+          <a class="botao" href="agendar.html">Agendar horário</a>
         </div>
 
         <div class="arco">
-          <img src="./salao.png" alt="Espaço da Unique Beauty">
+          <img src="img/salao.png" alt="Espaço da Unique Beauty">
         </div>
+
       </div>
     </section>
 
@@ -97,15 +129,28 @@
 
           <div>
             <h3>Contato</h3>
-            <p>WhatsApp: (11) 99999-9999<br>uniquebeauty@exemplo.com</p>
+            <p>
+              WhatsApp: (11) 99999-9999<br>
+              uniquebeauty@exemplo.com
+            </p>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="rodape">
-    <div class="container">Unique Beauty. Projeto de portfólio.</div>
+    <div class="container">
+      Unique Beauty. Projeto de portfólio.
+    </div>
   </footer>
+
+  <!-- Biblioteca do Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+  <!-- Verifica login e perfil de administrador -->
+  <script src="api.js"></script>
+
 </body>
 </html>
