@@ -161,7 +161,7 @@
     <div class="container">
 
       <a class="logo" href="index.html">
-        <img src="logo-ub.png" alt="Logo Unique Beauty">
+        <img src="./logo-ub.png" alt="Logo Unique Beauty">
         <span>Unique Beauty</span>
       </a>
 
@@ -506,7 +506,7 @@
       mostrarTela("Login");
     });
 
-    // LOGIN
+    // LOGIN COM VERIFICAÇÃO DA SESSÃO
     document.getElementById("formLogin").addEventListener("submit", async e => {
 
       e.preventDefault();
@@ -521,11 +521,36 @@
         const email = document.getElementById("loginEmail").value;
         const senha = document.getElementById("loginSenha").value;
 
-        await loginCliente(email, senha);
+        // Realiza o login
+        const resultado = await loginCliente(email, senha);
 
+        // Verifica a sessão retornada pelo login
+        console.log(
+          "Sessão retornada pelo login:",
+          resultado.session
+        );
+
+        // Consulta novamente a sessão armazenada
+        const sessaoAtual = await obterSessao();
+
+        console.log(
+          "Sessão recuperada:",
+          sessaoAtual
+        );
+
+        // Impede o redirecionamento se não houver sessão
+        if (!sessaoAtual) {
+          throw new Error(
+            "O login foi realizado, mas a sessão não foi encontrada."
+          );
+        }
+
+        // Continua somente depois de confirmar a sessão
         continuar();
 
       } catch (erro) {
+
+        console.error("Erro durante o login:", erro);
 
         mostrarMensagem(
           "mensagemLogin",
