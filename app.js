@@ -17,11 +17,13 @@ function agruparPorCategoria(servicos) {
 // HOME: cria os blocos de categoria
 function mostrarCategorias(servicos, destino) {
   const grupos = agruparPorCategoria(servicos);
+
   destino.innerHTML = Object.entries(grupos).map(([nome, lista]) => `
-    <a class="categoria" href="servicos.html#${encodeURIComponent(nome)}">
+    <a class="categoria" href="./servicos.html?categoria=${encodeURIComponent(nome)}">
       <strong>${nome}</strong>
       <span>${lista.length} ${lista.length === 1 ? "serviço" : "serviços"}</span>
-    </a>`).join("");
+    </a>
+  `).join("");
 }
 
 // PÁGINA DE SERVIÇOS: filtros + listas por categoria
