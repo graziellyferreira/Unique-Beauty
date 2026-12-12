@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,7 +13,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css">
 
   <style>
     :root {
@@ -33,6 +32,8 @@
       color: var(--ub-marrom);
     }
 
+    /* INTRODUÇÃO */
+
     .catalogo-intro {
       max-width: 680px;
       margin: 0 auto 35px;
@@ -43,6 +44,8 @@
       color: var(--ub-texto);
       line-height: 1.8;
     }
+
+    /* FILTROS */
 
     .filtros {
       display: flex;
@@ -70,6 +73,8 @@
       border-color: var(--ub-marrom);
       color: white;
     }
+
+    /* GRUPOS DE SERVIÇOS */
 
     .grupo {
       margin-bottom: 45px;
@@ -154,6 +159,8 @@
       white-space: nowrap;
     }
 
+    /* ESTADOS */
+
     .mensagem-catalogo {
       background: white;
       border: 1px solid var(--ub-borda);
@@ -163,6 +170,8 @@
       color: var(--ub-texto);
       line-height: 1.6;
     }
+
+    /* PACOTES */
 
     .secao-pacotes {
       margin-top: 60px;
@@ -253,6 +262,8 @@
       font-size: .88rem;
     }
 
+    /* CHAMADA PARA AGENDAMENTO */
+
     .chamada-agendamento {
       background: var(--ub-off-white, #F8F4EF);
       padding: 65px 20px;
@@ -291,6 +302,8 @@
       background: #514337;
       transform: translateY(-2px);
     }
+
+    /* RESPONSIVIDADE */
 
     @media (max-width: 700px) {
       .servicos-grid,
@@ -529,16 +542,6 @@
           botao.addEventListener("click", () => {
             categoriaAtiva = categoria;
 
-            const url = new URL(window.location.href);
-
-            if (categoria === "Todos") {
-              url.searchParams.delete("categoria");
-            } else {
-              url.searchParams.set("categoria", categoria);
-            }
-
-            window.history.replaceState({}, "", url);
-
             desenharFiltros();
             desenharServicos();
           });
@@ -705,25 +708,25 @@
             listarPacotes()
           ]);
 
-          servicos = dadosServicos || [];
-          pacotes = dadosPacotes || [];
+         servicos = dadosServicos || [];
+pacotes = dadosPacotes || [];
 
-          // Recupera a categoria enviada pela página inicial.
-          const parametros = new URLSearchParams(window.location.search);
-          const categoriaSolicitada = parametros.get("categoria");
+// Identifica a categoria clicada na página inicial
+const parametros = new URLSearchParams(window.location.search);
+const categoriaSolicitada = parametros.get("categoria");
 
-          const categoriasDisponiveis = new Set(
-            servicos.map(servico => servico.categoria).filter(Boolean)
-          );
+const categoriasDisponiveis = new Set(
+  servicos.map(servico => servico.categoria).filter(Boolean)
+);
 
-          categoriaAtiva =
-            categoriaSolicitada && categoriasDisponiveis.has(categoriaSolicitada)
-              ? categoriaSolicitada
-              : "Todos";
+categoriaAtiva =
+  categoriaSolicitada && categoriasDisponiveis.has(categoriaSolicitada)
+    ? categoriaSolicitada
+    : "Todos";
 
-          desenharFiltros();
-          desenharServicos();
-          desenharPacotes();
+desenharFiltros();
+desenharServicos();
+desenharPacotes();
 
         } catch (erro) {
           console.error("Erro ao carregar catálogo:", erro);
